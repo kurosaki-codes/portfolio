@@ -1,0 +1,164 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-myPage.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "MY PAGE",
+    "settings": [],
+    "presets": [{ "name": "MY PAGE" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="mypage-section page-width scroll-trigger animate--fade-in">
+    <div class="mypage-wrapper">
+        <h1 class="page-title">
+            MY PAGE
+        </h1>
+
+        <div class="mypage-container">
+            <div class="swiper mypage-tab-swiper">
+                <div class="tab-container">
+                    <div class="tab swiper-btn--account is-active">会員情報</div>
+                    <div class="tab swiper-btn--history">購入履歴</div>
+                </div>
+
+                <div class="swiper-wrapper">
+                    {% comment %} 
+                        会員情報 
+                    {% endcomment %}
+                    <ul class="swiper-slide">
+                        {% comment %} 基本情報 {% endcomment %}
+                        <li class="tab-block">
+                            <p class="p--title">基本情報</p>
+                            <p>ID：{{ customer.id }}</p>
+                            <p>{{ customer.name }}</p>
+                            <p>{{ customer.email }}</p>
+                        </li>
+
+                        {% comment %} パスワード {% endcomment %}
+                        <li class="tab-block">
+                            <p class="p--title">パスワード</p>
+                            <p>
+                                変更は<a class="a--link" href="{{ routes.account_login_url }}#recover">こちら</a>
+                            </p>
+                        </li>
+
+                        {% comment %} お届け先 {% endcomment %}
+                        <li class="tab-block">
+                            <p class="p--title">お届け先</p>
+                            <p>
+                                追加または編集は<a class="a--link to-addresses" href="{{ routes.account_addresses_url }}">こちら</a>
+                            </p>
+                        </li>
+                    </ul>
+
+                    {% comment %} 
+                        購入履歴 
+                    {% endcomment %}
+                    <ul class="swiper-slide">
+                        {%- if customer.orders.size > 0 -%}
+                            {%- for order in customer.orders -%}
+                                <li class="tab-block">
+                                    <div class="block-header">
+                                        <p class="p--title">注文番号：{{ order.name }}</p>
+                                        
+                                        <p class="order-status">
+                                            {% assign status = order.fulfillment_status %}
+                                            {% if status == 'fulfilled' %}
+                                                <span class="badge--shipped">発送済み</span>
+                                            {% else %}
+                                                <span class="badge--prep">発送準備中</span>
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                    
+                                    {% liquid
+                                        assign w = order.created_at | date: "%w"
+
+                                        case w
+                                            when '0'
+                                                assign youbi = '日'
+                                            when '1'
+                                                assign youbi = '月'
+                                            when '2'
+                                                assign youbi = '火'
+                                            when '3'
+                                                assign youbi = '水'
+                                            when '4'
+                                                assign youbi = '木'
+                                            when '5'
+                                                assign youbi = '金'
+                                            when '6'
+                                                assign youbi = '土'
+                                        endcase
+                                    %}
+                                    <p>購入日：{{ order.created_at | date: "%Y-%m-%d" }}({{ youbi }})</p>
+                                    <p>合計：{{ order.total_price  | money }}(税込)</p>
+
+                                    <ul class="ordered-products">
+                                        {% for op in order.line_items %}
+                                            <li class="product">
+                                                <div class="img-meta">
+                                                    <img
+                                                        src="{{ op.image | image_url: width: 500 }}"
+                                                        alt="{{ op.title }}"
+                                                        width="" height=""
+                                                    >
+
+                                                    <div class="meta">
+                                                        <p>
+                                                            <span>{{ op.title }}</span><br>
+                                                            <span>{{ op.price | money }}(税込)</span>
+                                                        </p>
+
+                                                        <p class="count">数量：{{ op.quantity }}個</p>
+                                                    </div>
+                                                </div>
+
+                                                <div class="btn-group">
+                                                    {% if op.variant_id and op.variant.available %}
+                                                    <div class="buy-again">
+                                                        <form method="post" action="{{ routes.cart_add_url }}">
+                                                            <input type="hidden" name="id" value="{{ op.variant_id }}">
+                                                            <input type="hidden" name="quantity" value="1">
+                                                            <button type="submit" class="a--link btn">
+                                                                もう一度買う
+                                                            </button>
+                                                        </form>
+                                                    </div>
+                                                    {% endif %}
+
+                                                    <a href="{{ order.order_status_url }}" class="btn a--link">
+                                                        詳細はこちら
+                                                    </a>
+                                                </div>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </li>
+                            {% endfor %}
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+
+            <a href="{{ routes.account_logout_url }}" class="logout-btn">ログアウトする</a>
+
+            <div class="tab-block to-top">
+                {% render 'custom-snp-viewMore', link: routes.root_url, text: 'TOPへ' %}
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ 'custom-page-myPage.js' | asset_url }}" defer="defer"></script>
+</section>

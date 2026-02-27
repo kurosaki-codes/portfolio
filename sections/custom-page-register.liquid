@@ -1,0 +1,70 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-register.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "REGISTER",
+    "settings": [],
+    "presets": [{ "name": "REGISTER" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="register-section page-width scroll-trigger animate--fade-in">
+    <div class="register-wrapper">
+        <h1 class="page-title">
+            REGISTER
+        </h1>
+
+        <div class="auth-container">
+            {% form 'create_customer' %}
+            <div class="floating-wrapper">
+                <input type="text" id="lastName" name="customer[last_name]" class="floating-input" placeholder=" " required>
+                <label for="lastName" class="floating-label">姓</label>
+            </div>
+
+            <div class="floating-wrapper">
+                <input type="text" id="firstName" name="customer[first_name]" class="floating-input" placeholder=" " required>
+                <label for="firstName" class="floating-label">名</label>
+            </div>
+
+            <div class="floating-wrapper">
+                <input type="email" id="email" name="customer[email]" class="floating-input" placeholder=" " required>
+                <label for="email" class="floating-label">Email</label>
+            </div>
+            <p style="font-size: 11px; color: #737373;">キャリアメール（docomo・au・SoftBankなど）はご注文確認や発送に関するメールが届かない場合がございます。</p>
+
+            <div class="floating-wrapper">
+                <input type="password" id="password" name="customer[password]" class="floating-input" placeholder=" " required>
+                <label for="password" class="floating-label">Password</label>
+            </div>
+            <p>
+                ご登録の前に<a href="#" class="a--link">プライバシーポリシー</a>を必ずお読みください。
+            </p>
+            
+            <div class="custom-checkbox">
+                <input type="checkbox" id="AcceptsMarketing" name="customer[accepts_marketing]" value="true" checked>
+                <label for="AcceptsMarketing">メールでのお知らせを受け取る</label>
+            </div>
+
+            <button type="submit" class="submit--btn">
+                登録
+            </button>
+            {% endform %}
+        </div>
+
+        <div class="auth-container" style="border: none; margin-top: 16px;">
+            <p style="text-align: center;">アカウントをお持ちですか？</p>
+            <a href="{{ routes.account_login_url }}" class="to-login">ログインへ</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,114 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-section-top-MV.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "1.メインビジュアル",
+    "settings": [],
+    "max_blocks": 10,
+    "blocks": [
+        {
+            "type": "slide",
+            "name": "スライド",
+            "settings": [
+                { "type": "header",       "content": "画像・リンク" },
+                { "type": "image_picker", "id": "image_pc", "label": "画像（PC）" },
+                { "type": "image_picker", "id": "image_sp", "label": "画像（スマホ）" },
+                { "type": "url",          "id": "url",      "label": "URL" },
+
+                { "type": "header",   "content": "文言" },
+                { "type": "textarea", "id": "txt_pc", "label": "キャッチコピー（PC）" },
+                { "type": "textarea", "id": "txt_sp", "label": "キャッチコピー（SP）" },
+                
+                { "type": "header", "content": "ズーム設定" },
+                { "type": "range",  "id": "num_pc",  "label": "拡大度（PC）",        "default": 1, "min": 1, "max": 3, "step": 0.1 },
+                { "type": "range",  "id": "num_tl",  "label": "拡大度（タブレット）", "default": 1, "min": 1, "max": 3, "step": 0.1 },
+                { "type": "range",  "id": "num_sp",  "label": "拡大度（スマホ）",     "default": 1, "min": 1, "max": 3, "step": 0.1 },
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "1.メインビジュアル",
+            "blocks": [
+                { "type": "slide" },
+                { "type": "slide" }
+            ]
+        }
+    ]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign url    = section.settings.announcement_url
+    assign blocks = section.blocks
+%}
+
+
+{% comment %} CSS {% endcomment %}
+<style>
+    .header--dummy {
+        margin-bottom: 0 !important;
+    }
+</style>
+
+
+{% comment %} HTML {% endcomment %}
+<section class="hero-section scroll-trigger animate--fade-in">    
+    {% comment %} 
+        メインビジュアル 
+    {% endcomment %}
+    <div class="hero-wrapper swiper hero-swiper">
+        <div class="swiper-wrapper">
+            {% for block in blocks %}
+                {% liquid
+                    assign img_pc    = block.settings.image_pc
+                    assign img_sp    = block.settings.image_sp
+                    assign url       = block.settings.url
+                    if url == blank
+                        assign url = routes.collections_url
+                    endif
+                    assign txt_pc = block.settings.txt_pc
+                    assign txt_sp = block.settings.txt_sp
+                    assign has_sp = txt_sp | strip
+                    assign num_pc = block.settings.num_pc
+                    assign num_tl = block.settings.num_tl
+                    assign num_sp = block.settings.num_sp
+                %}
+                <a href="{{ url }}" class="swiper-slide"
+                    style="
+                        --zoom-pc: {{ num_pc }};
+                        --zoom-tl: {{ num_tl }};
+                        --zoom-sp: {{ num_sp }};
+                    "
+                >
+                    <div class="hero-txt {% if has_sp != blank %}has-sp{% endif %}">
+                        <p class="txt--pc">{{ txt_pc | newline_to_br }}</p>
+                        <p class="txt--sp">{{ txt_sp | newline_to_br }}</p>
+                    </div>
+                    <picture class="hero-img">
+                        {% if img_sp != blank %}
+                            <source
+                                media="(max-width: 990px)"
+                                srcset="{{ img_sp | image_url: width: 2000 }}"
+                            >
+                        {% endif %}
+                        <img
+                            src="{{ img_pc | image_url: width: 2000 }}"
+                            width="" height=""
+                            alt="オにのオやつ"
+                        >
+                    </picture>
+                </a>
+            {% endfor %}
+        </div>
+
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <script src="{{ 'custom-section-top-MV.js' | asset_url }}" defer="defer"></script>
+</section>

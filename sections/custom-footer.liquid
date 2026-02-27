@@ -1,0 +1,108 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-footer.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "フッター",
+    "settings": [],
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    
+%}
+
+
+{% comment %} CSS {% endcomment %}
+<style>
+    
+</style>
+
+
+{% comment %} HTML {% endcomment %}
+<footer class="section-gap">
+    <div class="custom-footer-wrapper">
+        <a href="{{ routes.root_url }}" class="logo">
+            <img
+                src="{{ 'myimg-logo2.png' | asset_url }}" alt="オにのオやつ"
+                width="260" height=""
+            >
+        </a>
+
+        <ul class="sns-icons">
+            <li>
+                <a href="https://www.instagram.com/onino_oyatsu" target="_blank">
+                    <img
+                        src="{{ 'myicon-instagram.svg' | asset_url }}" alt=""
+                        width="45" height="45"
+                    >
+                </a>
+            </li>
+            <li>
+                <a href="https://www.tiktok.com/@oninooyatsu2025" target="_blank">
+                    <img
+                        src="{{ 'myicon-tiktok.svg' | asset_url }}" alt=""
+                        width="45" height="45"
+                    >
+                </a>
+            </li>
+        </ul>
+
+        <ul class="footer-menus">
+            {% comment %}
+                ご利用方法
+            {% endcomment %}
+            <li class="menu-wrapper">
+                <div class="menu-title">
+                    <p class="p--title">ご利用方法</p>
+                    {% render 'custom-snp-arrowBtn' %}
+                </div>
+
+                <ul class="menus">
+                    <li><a href="/pages/faq">FAQ</a></li>
+                    <li><a href="/pages/terms-of-service">利用規約</a></li>
+                    <li><a href="/pages/law">特定商取引法に基づく表記</a></li>
+                </ul>
+            </li>
+
+            {% comment %}
+                ポリシー
+            {% endcomment %}
+            <li class="menu-wrapper">
+                <div class="menu-title">
+                    <p class="p--title">ポリシー</p>
+                    {% render 'custom-snp-arrowBtn' %}
+                </div>
+
+                <ul class="menus">
+                    <li><a href="/pages/privacy-policy">プライバシーポリシー</a></li>
+                    <li><a href="/pages/shipping">配送料について</a></li>
+                </ul>
+            </li>
+
+            {% comment %}
+                お客様サポート
+            {% endcomment %}
+            <li class="menu-wrapper">
+                <div class="menu-title">
+                    <p class="p--title">お客様サポート</p>
+                    {% render 'custom-snp-arrowBtn' %}
+                </div>
+
+                <ul class="menus">
+                    <li><a href="/pages/contact">CONTACT</a></li>
+                    <li><a href="https://forms.gle/gyCmnEo7v63yMiGx5" target="_blank">ご意見窓口</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <p class="comp-name">@ONINO-OYATSU</p>
+    </div>
+
+    <script src="{{ 'custom-footer.js' | asset_url }}" defer="defer"></script>
+</footer>
+

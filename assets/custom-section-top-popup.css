@@ -1,0 +1,93 @@
+.popup-section {
+
+}
+
+.popup-wrapper {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.popup-wrapper .title--sp {
+    display: none;
+}
+
+/* 
+左グリッド（Googleマップ） */
+.popup-wrapper .grid--left {
+    width: 100%;
+}
+
+.map-wrapper {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--box-shdw);
+    position: relative;
+}
+
+/* 
+右グリッド（テキスト） */
+.popup-wrapper .grid--right {
+
+}
+
+.popup-wrapper .grid--right .popup-texts {
+    margin-top: 50px;
+}
+
+.popup-wrapper .grid--right .popup-texts ul {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.popup-wrapper .grid--right .popup-texts ul li {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    gap: 24px;
+}
+
+.popup-wrapper .grid--right .popup-tag {
+    background-color: var(--clr-red);
+    color: #fff;
+    width: 100%;
+    text-align: center;
+}
+
+@media(max-width: 990px) {
+    .popup-wrapper {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .popup-wrapper .title--sp { display: block; }
+    .popup-wrapper .title--pc { display: none; }
+
+    /* 
+    左グリッド（Googleマップ） */
+    .popup-wrapper .grid--left {
+
+    }
+
+    /* 
+    右グリッド（テキスト） */
+    .popup-wrapper .grid--right {
+
+    }
+
+    .popup-wrapper .grid--right .popup-texts {
+        margin-top: 0;
+    }
+
+    .popup-wrapper .grid--right .popup-texts ul {
+        gap: 24px;
+    }
+
+    .popup-wrapper .grid--right .popup-texts ul li {
+        gap: 20px;
+    }
+}

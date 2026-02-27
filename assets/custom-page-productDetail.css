@@ -1,0 +1,215 @@
+/* 
+    START：初期設定
+*/
+.detail-section {
+    
+}
+
+.detail-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 80px;
+}
+/* END：初期設定 */
+
+
+/*
+    START：画像群
+*/
+.detail-wrapper .product-imgs.imgs--sp { display: none; }
+.detail-wrapper .product-imgs { width: 100%; }
+
+.detail-wrapper .product-imgs img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    margin-bottom: 48px;
+}
+.detail-wrapper .product-imgs img:last-of-type { margin-bottom: 0; }
+/* END：画像群 */
+
+
+/* 
+    START：文字群
+*/
+.detail-wrapper .detail-txts {
+    width: 100%;
+}
+
+.detail-wrapper .detail-txts .page-title {
+    text-align: left;
+    font-size: var(--fts-ttl);
+    margin-bottom: 0;
+}
+
+.detail-wrapper .detail-txts .product-price {
+    margin-top: 16px;
+}
+
+.detail-wrapper .detail-txts .product-contents {
+    margin-top: 32px;
+    line-height: 2;
+    border-left: 3.5px solid var(--clr-ylw);
+    padding: 4px 15px;
+    border-radius: 7px;
+    background-color:rgba(245, 245, 245, 0.6);
+}
+
+.detail-wrapper .detail-txts .submit--btn {
+    position: relative;
+    margin-top: 56px;
+    padding: 20px 0;
+    background-color: #000;
+    transition: background-color 0.3s ease;
+}
+.detail-wrapper .detail-txts .submit--btn:hover { background-color: var(--clr-red); opacity: 1; }
+
+.detail-wrapper .detail-txts .submit--btn img {
+    position: absolute;
+    top: 50%;
+    left: 91%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+}
+
+.detail-wrapper .detail-txts .product-description {
+    margin-top: 64px;
+}
+
+.detail-wrapper .detail-txts .product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 64px;
+}
+
+.detail-wrapper .detail-txts .sns-container {
+    border: 1px solid #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.detail-wrapper .detail-txts .sns-icons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+}
+
+.detail-wrapper .detail-txts .sns-icons a{ transition: opacity 0.3s ease; }
+.detail-wrapper .detail-txts .sns-icons a:hover { opacity: 0.5; }
+/* END：文字群 */
+
+
+@media(max-width: 990px) {
+    /* 
+        START：初期設定
+    */
+    .detail-section {
+
+    }
+
+    .detail-wrapper {
+        flex-direction: column;
+        gap: 4rem;
+    }
+    /* END：初期設定 */
+
+
+    /*
+        START：画像群
+    */
+    .detail-wrapper .product-imgs.imgs--pc { display: none; }
+    .detail-wrapper .product-imgs.imgs--sp { display: block; }
+
+    .detail-wrapper .product-thumbs-swiper {
+        margin-top: 16px;
+    }
+
+    .detail-wrapper .product-thumbs-swiper .swiper-slide {
+        opacity: 0.5;
+        cursor: pointer;
+    }
+
+    .detail-wrapper .product-thumbs-swiper .swiper-slide-thumb-active {
+        opacity: 1;
+    }
+
+    .detail-wrapper .product-imgs .swiper-pagination {
+        bottom: 8px !important;
+    }
+    /* END：画像群 */
+
+
+    /* 
+        START：文字群
+    */
+    .detail-wrapper .detail-txts {
+        
+    }
+
+    .detail-wrapper .detail-txts .page-title {
+        font-size: 28px;
+    }
+
+    .detail-wrapper .detail-txts .product-price {
+
+    }
+
+    .detail-wrapper .detail-txts .product-contents {
+        margin-top: 16px;
+    }
+
+    .detail-wrapper .detail-txts .submit--btn {
+        margin-top: 24px;
+        padding: 15px 0;
+        background-color: var(--clr-red);
+    }
+
+    .detail-wrapper .detail-txts .submit--btn img {
+        width: 30px;
+    }
+
+    .detail-wrapper .detail-txts .product-description {
+        margin-top: 32px;
+    }
+
+    .detail-wrapper .detail-txts .product-info {
+        gap: 16px;
+        margin-top: 32px;
+    }
+    /* END：文字群 */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width: 990px) {
+
+}

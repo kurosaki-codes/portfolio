@@ -1,0 +1,232 @@
+.diary-section {
+    
+}
+
+.diary-wrapper {
+    position: relative;
+}
+
+.diary-wrapper .diary-description {
+    margin: 0 0 32px;
+}
+
+.diary-wrapper .diary-container {
+    overflow: hidden;
+    box-shadow: var(--box-shdw);
+    background-color: #fff;
+}
+
+/* 
+めくれるヒント */
+.diary-wrapper .oni--hint {
+    position: fixed;
+    bottom: 6%;
+    left: 5%;
+    z-index: 1;
+    width: 250px;
+    height: auto;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.oni--hint.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.diary-wrapper .oni--hint img { width: 100%; }
+
+/* 
+    START: 日記（本部分）
+*/
+.diary-wrapper .diary {
+    margin: 0 auto;
+}
+
+.diary-wrapper .diary-page {
+    background-color: #fff;
+    padding: 6rem 10rem;
+    display: flex !important;
+}
+
+/* 
+左ページ（画像） */
+.diary-wrapper .p-left {
+    border-right: 0;
+    box-shadow: inset -7px 0 30px -7px rgba(0, 0, 0, 0.2);
+}
+
+.diary-wrapper .p-left img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    margin: 0 auto;
+}
+
+/* 
+右ページ（テキスト） */
+.diary-wrapper .p-right {
+    border-left: 0;
+    box-shadow: inset 7px 0 30px -7px rgba(0, 0, 0, 0.2);
+    flex-direction: column;
+    justify-content: center;
+}
+
+.diary-wrapper .diary-title {
+    margin-top: 7%;
+}
+
+.diary-wrapper .diary-date {
+    
+}
+
+.diary-wrapper .diary-body {
+    margin-top: 24px;
+    line-height: 2;
+}
+
+.diary-wrapper .read--btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    border-bottom: 2px solid rgb(177, 177, 177);
+    padding: 0 10px 5px;
+    gap: 14px;
+    margin: 35px auto 0;
+    font-size: 18px;
+    transition: opacity 0.3s ease;
+}
+
+.diary-wrapper .read--btn:hover {
+    opacity: 0.6;
+}
+
+.diary-wrapper .read--btn .arrow--btn {
+    transform: scale(0.8);
+}
+
+@media(max-width: 1070px) {
+    .diary-wrapper .diary-page { padding: 0rem; }
+    .diary-wrapper .p-left     { padding: 2rem; }
+    .diary-wrapper .p-right    { padding: 5rem; }
+}
+
+@media(max-width: 990px) {
+    .diary-wrapper .oni--hint {
+        width: 150px;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .diary-wrapper .p-right { padding: 4rem; }
+
+    .diary-wrapper .read--btn {
+        font-size: 16px;
+        padding-bottom: 0;
+    }
+}
+
+@media(max-width: 820px) {
+    .diary-wrapper .p-right {
+        justify-content: space-between;
+    }
+
+    .diary-wrapper .diary-body{ 
+        display: none;
+    }
+
+    .diary-wrapper .diary-texts {
+        text-align: center;
+        margin-top: 0;
+    }
+
+    .diary-wrapper .diary-title {
+        margin-top: 0;
+        font-size: 23px;
+    }
+}
+
+@media(max-width: 550px) {
+    .diary-wrapper .p-right { padding: 3rem; }
+
+    .diary-wrapper .read--btn {
+        margin: 35px auto 0;
+        margin-top: 0;
+        border-bottom: 1px solid rgb(177, 177, 177);
+        padding: 0 2px;
+        font-size: 15px;
+        gap: 5px;
+    }
+
+    .diary-wrapper .diary-texts {
+        margin-top: 7%;
+    }
+
+    .diary-wrapper .diary-title {
+        font-size: var(--fts-ttl);
+    }
+
+    .diary-wrapper .read--btn .arrow--btn {
+        transform: scale(0.6);
+    }
+}
+
+@media(max-width: 400px) {
+    .diary-wrapper .p-left  { padding: 1rem; }
+    .diary-wrapper .p-right { padding: 1.7rem; }
+
+    .diary-wrapper .diary-date { 
+        display: none;
+    }
+
+    .diary-wrapper .read--btn {
+        font-size: 14px;
+    }
+}
+/* END: 日記（本部分） */
+
+
+/* 
+    START: サムネイル
+*/
+.diary-wrapper .diary-thumnbnail-container {
+    --thumnbnail-gap: 30px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--thumnbnail-gap);
+    width: 100%;
+    height: auto;
+    margin-top: 50px;
+}
+
+.diary-wrapper .diary-thumnbnail-container a {
+    width: calc((100% - (var(--thumnbnail-gap) * 5)) / 10);
+    transition: opacity 0.3s ease;
+}
+
+.diary-wrapper .diary-thumnbnail-container a:hover {
+    opacity: 0.6;
+}
+
+.diary-wrapper .diary-thumnbnail-container img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+}
+
+@media(max-width: 990px) {
+    .diary-wrapper .diary-thumnbnail-container {
+        --thumnbnail-gap: 15px;
+        margin-top: 20px;
+    }
+
+    .diary-wrapper .diary-thumnbnail-container a {
+        width: calc((100% - (var(--thumnbnail-gap) * 5)) / 5);
+    }
+}
+/* END: サムネイル */

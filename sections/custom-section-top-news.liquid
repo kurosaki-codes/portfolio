@@ -1,0 +1,88 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-section-top-news.css' | asset_url | stylesheet_tag }}
+{{ 'custom-component-tags.css'   | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "5.NEWS",
+    "settings": [],
+    "presets": [{ "name": "5.NEWS" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign all_news = blogs['news'].articles
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="news-section page-width scroll-trigger animate--fade-in section-gap">
+    <div class="news-wrapper">
+        {% comment %} 
+            左グリッド（タイトルとフィルター）
+        {% endcomment %}
+        <div class="grid--left">
+            <h2 class="section-title">
+                NEWS
+            </h2>
+
+            <nav class="news-filter">
+                <ul>
+                    <li>
+                        <button type="button" data-filter="all" class="is-active">ALL</button>
+                    </li>
+                    <li>
+                        <button type="button" data-filter="pop-up">POP UP</button>
+                    </li>
+                    <li>
+                        <button type="button" data-filter="new-oyatsu">NEW OYATSU</button>
+                    </li>
+                    <li>
+                        <button type="button" data-filter="news">NEWS</button>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="view-more--pc">
+                {% render 'custom-snp-viewMore', link: 'blogs/news' %}
+            </div>
+        </div>
+
+        {% comment %} 
+            右グリッド（お知らせ一覧）
+        {% endcomment %}
+        <div class="grid--right">
+            <ul>
+                {% for news in all_news %}
+                {% liquid
+                    assign news_tag = news.tags[0]
+                %}
+                <li data-category="{{ news_tag | handleize }}" class="is-show">
+                    <a href="{{ news.url }}" class="news-link">
+                        <div class="news-texts">
+                            <div class="news-header">
+                                <p class="p--date">{{ news.published_at | date: "%Y-%m-%d" }}</p>
+                                <p class="news-tag tag-{{ news_tag | handleize }}">{{ news_tag }}</p>
+                            </div>
+
+                            <p class="p--title">{{ news.title }}</p>
+                        </div>
+
+                        {% render 'custom-snp-arrowBtn' %}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="view-more--sp">
+            {% render 'custom-snp-viewMore', link: 'blogs/news' %}
+        </div>
+    </div>
+
+    <script src="{{ 'custom-section-top-news.js' | asset_url }}" defer="defer"></script>
+</section>

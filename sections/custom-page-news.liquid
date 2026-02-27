@@ -1,0 +1,71 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-news.css'      | asset_url | stylesheet_tag }}
+{{ 'custom-component-tags.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "NEWS",
+    "settings": [],
+    "presets": [{ "name": "NEWS" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign all_news = blogs['news'].articles
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="news-section page-width scroll-trigger animate--fade-in">
+    <div class="news-wrapper">
+        <h1 class="page-title">
+            NEWS
+        </h1>
+
+        <nav class="news-filter">
+            <ul>
+                <li>
+                    <button type="button" data-filter="all" class="is-active">ALL</button>
+                </li>
+                <li>
+                    <button type="button" data-filter="pop-up">POP UP</button>
+                </li>
+                <li>
+                    <button type="button" data-filter="new-oyatsu">NEW OYATSU</button>
+                </li>
+                <li>
+                    <button type="button" data-filter="news">NEWS</button>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="news-container">
+            <ul>
+                {% for news in all_news %}
+                {% liquid
+                    assign news_tag = news.tags[0]
+                %}
+                <li data-category="{{ news_tag | handleize }}" class="is-show">
+                    <a href="{{ news.url }}" class="news-link">
+                        <div class="news-titles">
+                            <div class="news-dates-tag">
+                                <p class="p--date">{{ news.published_at | date: "%Y-%m-%d" }}</p>
+                                <p class="news-tag tag-{{ news_tag | handleize }}">{{ news_tag }}</p>
+                            </div>
+
+                            <p>{{ news.title }}</p>
+                        </div>
+                        {% render 'custom-snp-arrowBtn' %}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <script src="{{ 'custom-section-top-news.js' | asset_url }}" defer="defer"></script>
+</section>

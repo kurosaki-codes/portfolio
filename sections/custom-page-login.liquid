@@ -1,0 +1,109 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-login.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "LOGIN",
+    "settings": [],
+    "presets": [{ "name": "LOGIN" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign success_flag = false
+
+    capture recover_form_capture
+        form 'recover_customer_password'
+            if form.posted_successfully?
+                assign success_flag = true
+            endif
+        endform
+    endcapture
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="login-section page-width scroll-trigger animate--fade-in">
+    <div class="login-wrapper">
+        <h1 class="page-title">
+            <span class="title title--login is-active">LOGIN</span>
+            <span class="title title--recover">RECOVER</span>
+        </h1>
+
+        <div class="auth-container container--login is-active">
+            {% comment %} 
+                ログイン 
+            {% endcomment %}
+            {% form 'customer_login' %}
+            {% if success_flag == true %}
+                <div id="recover-success" class="notice notice--success" role="status" aria-live="polite">
+                    <p class="notice-title">メールを送信しました。</p>
+                    <p class="notice-desc">届かない場合は迷惑メール、または<a href="/pages/privacy-policy#about-mail" class="a--link">こちら</a>をご確認ください。</p>
+                </div>
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="notice notice--error" role="alert" aria-live="assertive">
+                    {{ form.errors | default_errors }}
+                </div>
+            {% endif %}
+
+            <div class="floating-wrapper">
+                <input type="email" id="email" name="customer[email]" class="floating-input" placeholder=" " required>
+                <label for="email" class="floating-label">Email</label>
+            </div>
+
+            <div class="floating-wrapper">
+                <input type="password" id="password" name="customer[password]" class="floating-input" placeholder=" " required>
+                <label for="password" class="floating-label">Password</label>
+            </div>      
+            <p style="text-align: right;">
+                パスワードをお忘れの方は<a class="a--link btn--recover" href="{{ routes.account_login_url }}#recover">こちら</a>
+            </p>
+
+            <button type="submit" class="submit--btn">
+                ログイン
+            </button>
+            {% endform %}
+        </div>
+
+        <div class="auth-container container--recover">
+            {% comment %} 
+                リカバリー 
+            {% endcomment %}
+            {% form 'recover_customer_password' %}
+            {% liquid
+                assign recover_success = form.posted_successfully?
+                if recover_success
+                    assign success_flag = true
+                endif
+            %}
+
+            <p>パスワードリセット用のメールを送ります。<br>ご登録済みのメールアドレスを入力してください。</p>
+            <div class="floating-wrapper" style="margin-top: 16px;">
+                <input type="email" name="email" id="RecoverEmail" class="floating-input" placeholder=" " required>
+                <label for="RecoverEmail" class="floating-label">Email</label>
+            </div>
+
+            <button type="submit" class="submit--btn">
+                送信する
+            </button>
+
+            <p style="text-align: right; margin-top: 8px;">
+                <a href="{{ routes.account_login_url }}" class="a--link btn--login">ログインへ戻る</a>
+            </p>
+            {% endform %}
+        </div>
+        
+        <div class="auth-container is-active" style="border: none; margin-top: 16px;">
+            <p style="text-align: center;">アカウントをお持ちでないですか？</p>
+            <a href="{{ routes.account_register_url }}" class="to-register">新規会員登録へ</a>
+        </div>
+    </div>
+
+    <script src="{{ 'custom-page-login.js' | asset_url }}" defer="defer"></script>
+</section>

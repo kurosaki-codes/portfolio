@@ -1,0 +1,105 @@
+.hero-section {
+    margin-top: 0 !important;
+}
+
+.hero-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    box-sizing: border-box;
+    margin-top: calc(-1 * var(--headerHeight));
+}
+
+/* ↓ 消さないこと ↓ */
+/* 
+    古いiPhoneでも画面いっぱいにメインビジュアルを表示させるため
+*/
+@supports (-webkit-touch-callout: none) {
+    .hero-wrapper {
+        height: -webkit-fill-available;
+    }
+}
+/* END */
+
+.hero-wrapper,
+.hero-wrapper .swiper,
+.hero-wrapper .swiper-wrapper,
+.hero-wrapper .swiper-slide {
+    height: 100vh;
+    height: 100dvh;
+}
+
+.hero-wrapper .swiper-wrapper {
+    width: 100%;
+}
+
+.hero-wrapper .swiper-slide {
+    position: relative;
+    width: 100%;
+    display: block;
+}
+
+.hero-wrapper .hero-img {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-wrapper .hero-img img {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.hero-wrapper .hero-txt {
+    position: absolute;
+    z-index: 5;
+    top: 16%;
+    right: 5%;
+    writing-mode: vertical-rl;
+}
+
+.hero-wrapper .hero-txt p {
+    font-size: 18px;
+}
+
+.hero-wrapper .txt--sp {
+    display: none;
+}
+
+.hero-wrapper .swiper-pagination {
+    left: auto;
+    right: 50px;
+    bottom: 28px !important;
+    justify-content: flex-end;
+}
+
+@media (max-width: 990px) {
+    .hero-wrapper {
+        margin-top: 0;
+    }
+
+    .hero-wrapper .hero-img img {
+        height: 100vh;
+        height: 100dvh;
+    }
+}
+
+@media (max-width: 550px) {
+    .hero-wrapper .hero-txt p {
+        font-size: 13px;
+    }
+
+    .hero-wrapper .hero-txt.has-sp .txt--pc {
+        display: none;
+    }
+
+    .hero-wrapper .hero-txt.has-sp .txt--sp {
+        display: block;
+    }
+}

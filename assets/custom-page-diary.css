@@ -1,0 +1,74 @@
+.diary-section {
+
+}
+
+.diary-wrapper {
+    
+}
+
+/* 
+    START: 一覧
+*/
+.diary-wrapper .diary-container {
+    
+}
+
+.diary-wrapper ul {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.diary-wrapper ul li .diary-link {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    align-items: center;
+    gap: 40px;
+    transition: opacity 0.3s ease;
+}
+.diary-wrapper ul li .diary-link:hover { opacity: 0.7; }
+
+.diary-wrapper ul li .diary-link img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+}
+/* END: 一覧 */
+
+@media(max-width: 800px) {
+    .diary-wrapper ul li .diary-link {
+        gap: 24px;
+    }
+}
+
+@media(max-width: 650px) {
+    .diary-section {
+
+    }
+
+    .diary-wrapper {
+        
+    }
+
+    /* 
+        START: 一覧
+    */
+    .diary-wrapper .diary-container {
+        
+    }
+
+    .diary-wrapper ul {
+        gap: 64px;
+    }
+
+    .diary-wrapper ul li .diary-link {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        box-shadow: var(--box-shdw);
+    }
+
+    .diary-wrapper .diary-texts {
+        padding: 0 16px 16px;
+    }
+    /* END: 一覧 */
+}

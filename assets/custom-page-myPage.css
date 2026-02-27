@@ -1,0 +1,195 @@
+/* 
+    START: 初期設定
+*/
+.mypage-section {
+
+}
+
+.mypage-wrapper {
+    
+}
+
+.mypage-wrapper .mypage-container {
+    margin: 0 auto;
+    max-width: 700px;
+    width: 100%;
+}
+/* END：初期設定 */
+
+
+/* 
+    START：スワイパー
+*/
+.mypage-wrapper .mypage-tab-swiper {
+    padding-bottom: 3rem; /* ※消さない！　SwiperのautoHeightでしたボーダーが消えてしまうのを避けるため */
+}
+
+.mypage-wrapper ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+/* END：スワイパー */
+
+
+/* 
+    START：タブ
+*/
+.mypage-wrapper .tab-container {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+    touch-action: pan-y;
+}
+
+.mypage-wrapper .tab-container::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    width: calc(50% - 0.4rem);
+    height: calc(100% - 1.2rem);
+    background-color: var(--clr-red);
+    transition: transform 0.6s ease;
+    z-index: 0;
+}
+
+.mypage-wrapper .tab-container.is-history::before {
+    transform: translateX(99%);
+}
+
+.mypage-wrapper .tab {
+    cursor: pointer;
+    text-align: center;
+    flex: 1 1 0;
+    padding: 0.9rem 1.2rem;
+    transition: color 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.mypage-wrapper .tab.is-active { color: #fff; }
+/* END：タブ */
+
+
+/* 
+    START：各タブ内コンテンツ
+*/
+.mypage-wrapper .tab-block {
+    border: 1px solid #000;
+    padding: 2rem;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+.mypage-wrapper .btn:hover {
+    opacity: 0.5;
+}
+/* END：各タブ内コンテンツ */
+
+
+/* 
+    会員情報
+*/
+
+/* 会員情報END */
+
+
+/* 
+    START：購入履歴
+*/
+.mypage-wrapper .block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.mypage-wrapper .order-status { color: #000; }
+.mypage-wrapper .order-status .badge--shipped,
+.mypage-wrapper .order-status .badge--prep {
+    /* padding: 0.2rem 0.3rem; */
+    color: #fff;
+}
+.mypage-wrapper .order-status .badge--shipped { background-color: var(--clr-red); }
+.mypage-wrapper .order-status .badge--prep    { background-color: #000; }
+
+.mypage-wrapper .ordered-products {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.mypage-wrapper .product {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+}
+
+.mypage-wrapper .img-meta {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    align-items: center;
+    gap: 1rem;
+}
+
+.mypage-wrapper .img-meta img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+}
+
+.mypage-wrapper .product .meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.mypage-wrapper .product .count {
+
+}
+/* END：購入履歴 */
+
+
+/* 
+    START：ログアウトボタン、トップ画面遷移ボタン
+*/
+.mypage-wrapper .logout-btn {
+    float: right;
+    transition: opacity 0.3s ease;
+    background: none;
+    border: none;
+    color: #000;
+    padding: 0;
+    cursor: pointer;
+}
+
+.mypage-wrapper .logout-btn:hover {
+    opacity: 0.5;
+}
+
+.mypage-wrapper .tab-block.to-top {
+    border: none;
+}
+/* END：ログアウトボタン、トップ画面遷移ボタン */
+
+
+@media(max-width: 990px) {
+    .mypage-wrapper .mypage-container {
+        
+    }
+
+    .mypage-wrapper .tab-container.is-history::before {
+        transform: translateX(97%);
+    }
+
+    .mypage-wrapper .product {
+        flex-direction: column;
+        align-items: normal;
+    }
+}

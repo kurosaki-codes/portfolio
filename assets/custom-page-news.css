@@ -1,0 +1,103 @@
+.news-section {
+
+}
+
+.news-wrapper {
+    
+}
+
+/* 
+    START: フィルター
+*/
+.news-wrapper .news-filter ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
+}
+
+.news-wrapper .news-filter ul li button { font-weight: 700; }
+
+.news-wrapper .news-filter ul li button.is-active {
+    color: var(--clr-red) !important;
+    font-weight: 700;
+    border-bottom: 2px solid var(--clr-red);
+}
+/* END: フィルター */
+
+
+/* 
+    START: 一覧
+*/
+.news-wrapper .news-container {
+    margin-top: 16px;
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 24px;
+}
+.news-wrapper .news-container::-webkit-scrollbar       { width: 10px; }
+.news-wrapper .news-container::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); border-radius: 50px; }
+.news-wrapper .news-container::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.20); border-radius: 50px; }
+
+.news-wrapper .news-container li         { display: none; }
+.news-wrapper .news-container li.is-show { display: block; }
+
+.news-wrapper .news-container li .news-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+    padding: 24px 8px;
+    transition: transform 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.news-wrapper .news-container li .news-link:hover { 
+    opacity: 0.9;
+    transform: translateY(-1px);
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+.news-wrapper .news-titles {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.news-wrapper .news-dates-tag {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+/* END: 一覧 */
+
+@media(max-width: 990px) {
+    /* 
+        START: 一覧
+    */
+    .news-wrapper .news-container {
+        max-height: 500px;
+        padding: 0;
+    }
+
+    .news-wrapper .news-container li .news-link {
+        padding: 16px 4px;
+    }
+
+    .news-wrapper .news-titles {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .news-wrapper .news-dates-tag {
+        gap: 16px;
+        align-items: flex-start;
+    }
+
+    .news-wrapper .arrow--btn {
+        transform: scale(0.8);
+    }
+    /* END: 一覧 */
+}

@@ -1,0 +1,128 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-section-top-catchPhrase.css' | asset_url | stylesheet_tag }}
+{{ 'custom-oni-move.css'                | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "2.キャッチコピー",
+    "settings": [],
+    "presets": [{ "name": "2.キャッチコピー" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} CSS {% endcomment %}
+<style>
+{% if template contains 'index' %}
+.catchPhrase-section {
+    margin-top: 160px !important;
+}
+
+.catchPhrase-wrapper h1 {
+    color: var(--clr-red);
+}
+{% else %}
+.catchPhrase-wrapper .catch-phrase {
+    font-size: 50px;
+    color: var(--clr-red);
+    font-weight: 900;
+    letter-spacing: 7px;
+}
+
+@media(max-width: 990px) {
+    .catchPhrase-wrapper .catch-phrase {
+        font-size: 32px;
+    }
+}
+{% endif %}
+</style>
+
+
+{% comment %} HTML {% endcomment %}
+<section class="catchPhrase-section scroll-trigger animate--fade-in">
+    <div class="catchPhrase-wrapper">
+        {% if template contains 'index' %}
+        <h1>
+            心のオにに、<br class="br--sp">ひと口の休戦。
+        </h1>
+
+        <p>
+            <span>今日もちゃんとやった。<br class="br--sp">ちゃんと笑って、ちゃんと我慢もした。</span>
+            <br class="br--sp">
+
+            <span>オには、頑張るほど顔を出す。</span>
+            <br>
+
+            <span>オにのオやつは、<br class="br--sp">頑張るあなたに寄り添うやさしいオやつです。</span>
+        </p>
+        {% else %}
+        <h1 class="page-title">
+            ABOUT
+        </h1>
+
+        <h2 class="catch-phrase">
+            心のオにに、<br class="br--sp">ひと口の休戦。
+        </h2>
+
+        <p>
+            <span>
+                今日もちゃんとやった。<br>
+                ちゃんと笑って、ちゃんと我慢もした。
+            </span>
+            <br><br class="br--pc">
+
+            <span>オには、頑張るほど顔を出す。</span>
+            <br><br class="br--pc">
+
+            <span>
+                だから今日は、<br>
+                追い払わずに座らせて、オやつの時間にしましょう。
+            </span>
+            <br><br class="br--pc">
+
+            <span>
+                オにのオやつは、<br>
+                頑張るあなたに寄り添う<br>
+                やさしいオやつです。
+            </span>
+        </p>
+        {% endif %}
+        
+
+
+        {% if template contains 'index' %}
+        {% render 'custom-snp-viewMore' link: '/pages/about' %}
+        {% endif %}
+
+        <div class="oni-container">
+            <img
+                src="{{ 'myicon-oni-red.svg' | asset_url }}" alt="赤オに"
+                width="80" height="80"
+                class="oni--red"
+            >
+            <img
+                src="{{ 'myicon-oni-yellow.svg' | asset_url }}" alt="黄オに"
+                width="80" height="80"
+                class="oni--ylw"
+            >
+            <img
+                src="{{ 'myicon-oni-blue.svg' | asset_url }}" alt="青オに"
+                width="80" height="80"
+                class="oni--blu"
+            >
+            <img
+                src="{{ 'myicon-oni-pink.svg' | asset_url }}" alt="ピンクオに"
+                width="80" height="80"
+                class="oni--pnk"
+            >
+        </div>
+    </div>
+</section>

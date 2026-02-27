@@ -1,0 +1,23 @@
+.contact-section {
+
+}
+
+.contact-wrapper {
+    
+}
+
+.contact-wrapper .contact-container {
+    
+}
+
+.contact-wrapper textarea {
+    min-height: 300px;
+    text-align: left;
+    resize: vertical;
+}
+
+.contact-wrapper .notice--success {
+    border: 1px solid rgb(117, 233, 72);
+    background-color: rgb(248, 253, 247);
+    padding: 16px;
+}

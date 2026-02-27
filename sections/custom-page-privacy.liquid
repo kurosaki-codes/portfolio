@@ -1,0 +1,32 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-policies.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "プライバシーポリシー",
+    "settings": [],
+    "presets": [{ "name": "プライバシーポリシー" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="policy-section page-width scroll-trigger animate--fade-in">
+    <div class="policy-wrapper">
+        <h1 class="page-title">
+            プライバシー<br class="br--sp">ポリシー
+        </h1>
+
+        <div class="policy-content">
+            {{ shop.privacy_policy }}
+        </div>
+    </div>
+</section>

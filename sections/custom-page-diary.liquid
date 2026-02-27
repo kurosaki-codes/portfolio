@@ -1,0 +1,49 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-diary.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "DIARY",
+    "settings": [],
+    "presets": [{ "name": "DIARY" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign all_diaries = blogs['diary'].articles
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="diary-section page-width scroll-trigger animate--fade-in">
+    <div class="diary-wrapper">
+        <h1 class="page-title">
+            DIARY
+        </h1>
+
+        <div class="diary-container">
+            <ul>
+                {% for diary in all_diaries %}
+                <li>
+                    <a href="{{ diary.url }}" class="diary-link">
+                        <img
+                            src="{{ diary.image | image_url: width: 700 }}" alt="{{ diary.title }}"
+                            width="" height=""
+                        >
+
+                        <div class="diary-texts">
+                            <p class="p--date">{{ diary.created_at | date: "%Y-%m-%d" }}</p>
+                            <p class="p--title">{{ diary.title }}</p>
+                            <p>{{ diary.content | strip_html | truncate: 150, '...' }}</p>
+                        </div>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>

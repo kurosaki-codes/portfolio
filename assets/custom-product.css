@@ -1,0 +1,102 @@
+/* 
+    START: 各商品
+*/
+.products-wrapper .product {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    box-shadow: var(--box-shdw);
+    transform: scale(0.97);
+    transition: opacity 0.3s ease;
+}
+
+.products-wrapper .product:hover {
+    opacity: 0.7;
+}
+
+/* 
+商品画像 */
+.products-wrapper .product-img-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.products-wrapper .product-img-wrapper .product-img {
+    width: 100%;
+    aspect-ratio: 5/4;
+    object-fit: cover;
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+
+/* 
+商品名 */
+.products-wrapper .product-container {
+    padding: 16px 20px;
+}
+
+.products-wrapper .product-name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.products-wrapper .p--title {
+    text-align: center;
+    letter-spacing: 4px;
+}
+
+.products-wrapper .p--title,
+.products-wrapper .product-price { font-size: 20px; }
+
+.products-wrapper .arrow--btn {
+}
+
+/* 
+商品内容 */
+.products-wrapper .product-contents {
+    line-height: 2;
+    border-left: 3.5px solid var(--clr-ylw);
+    padding: 4px 15px;
+    border-radius: 7px;
+    background-color:rgba(245, 245, 245, 0.6);
+    margin-top: 16px;
+}
+
+.products-wrapper .view-item {
+    border: 1px solid #000;
+    width: fit-content;
+    margin: 32px auto 0;
+    padding: 10px 60px;
+    border-radius: 50px;
+}
+/* END: 各商品 */
+
+
+@media(max-width: 990px) {
+    /* 
+        START: 各商品
+    */
+    .products-wrapper .product {
+        transform: scale(0.95);
+    }
+
+    .products-wrapper .product-container {
+        padding: 8px 20px 20px;
+    }
+
+    .products-wrapper .p--title {
+        letter-spacing: 2px;
+    }
+
+    .products-wrapper .p--title,
+    .products-wrapper .product-price { font-size: 19px; }
+
+    .products-wrapper .arrow--btn {
+        transform: scale(0.7);
+    }
+    /* END: 各商品 */
+}

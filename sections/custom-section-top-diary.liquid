@@ -1,0 +1,87 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-section-top-diary.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "4.DIARY",
+    "settings": [],
+    "presets": [{ "name": "4.DIARY" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign all_diaries = blogs['diary'].articles
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="diary-section page-width scroll-trigger animate--fade-in section-gap">
+    <div class="diary-wrapper">
+        <h2 class="section-title">
+            DIARY
+        </h2>
+
+        <p class="diary-description" id="hint--targetPoint">
+            オには日本各地に神出鬼没。<br>
+            たくさんの美味しい食べ物と出会って新しいオやつがうまれます。<br>
+            ページをめくって、オにの旅をのぞいてみませんか？
+        </p>
+
+        <div class="oni--hint">
+            <img
+                src="{{ 'myicon-oni-hint.svg' | asset_url }}" alt="スワイプでめくれるヨ"
+                width="" height=""
+            >
+        </div>
+
+        <div class="diary-container">
+            <div id="StPageFlip" class="diary">
+                {% for diary in all_diaries %}
+                    <div class="diary-page p-left">
+                        <img
+                            src="{{ diary.image | image_url: width: 600 }}" 
+                            alt="{{ diary.title }}"
+                            width="" height=""
+                        >
+                    </div>
+
+                    <div class="diary-page p-right">
+                        <div class="diary-texts">
+                            <div class="diary-header">
+                                <p class="diary-title p--title">{{ diary.title }}</p>
+                                <p class="diary-date p--date">{{ diary.published_at | date: "%Y-%m-%d" }}</p>
+                            </div>
+
+                            <p class="diary-body">{{ diary.content | strip_html | truncate: 100, "..." }}</p>
+                        </div>
+
+                        <a href="{{ diary.url }}" class="read--btn">
+                            READ 
+                            {% render 'custom-snp-arrowBtn' %}
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="diary-thumnbnail-container">
+            {% for diary in all_diaries %}
+                <a href='{{ diary.url }}' class="">
+                    <img
+                        src="{{ diary.image | image_url: width: 600 }}" 
+                        alt="{{ diary.title }}"
+                        width="" height=""
+                    >
+                </a>
+            {% endfor %}
+        </div>
+
+        {% render 'custom-snp-viewMore', link: 'blogs/diary' %}
+    </div>
+
+    <script src="{{ 'custom-section-top-diary.js' | asset_url }}" defer="defer"></script>
+</section>

@@ -1,0 +1,46 @@
+{% comment %} CSS {% endcomment %}
+{{ '' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "RESET",
+    "settings": [],
+    "presets": [{ "name": "RESET" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="reset-section page-width scroll-trigger animate--fade-in">
+    <div class="reset-wrapper">
+        <h1 class="page-title">
+            RESET
+        </h1>
+
+        <div class="auth-container">
+            {% form 'reset_customer_password' %}
+            <div class="floating-wrapper">
+                <input type="password" id="password" name="customer[password]" class="floating-input" placeholder=" " required>
+                <label for="password" class="floating-label">New Password</label>
+            </div>
+
+            <div class="floating-wrapper">
+                <input type="password" id="PasswordConfirmation" name="customer[password_confirmation]" class="floating-input" placeholder=" " required>
+                <label for="PasswordConfirmation" class="floating-label">New Password (確認用)</label>
+            </div>
+
+            <button type="submit" class="submit--btn">
+                リセットする
+            </button>
+            {% endform %}
+        </div>
+    </div>
+</section>

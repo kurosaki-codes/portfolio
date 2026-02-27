@@ -1,0 +1,28 @@
+.login-section {
+
+}
+
+.login-wrapper {
+    
+}
+
+.login-wrapper .title           { display: none; }
+.login-wrapper .title.is-active { display: inline; }
+
+.login-wrapper .auth-container           { display: none; }
+.login-wrapper .auth-container.is-active { display: block; }
+
+
+.login-wrapper .notice { padding: 16px; }
+
+.login-wrapper .notice--success {
+    border: 1px solid rgb(117, 233, 72);
+    background-color: rgb(248, 253, 247);
+}
+
+.login-wrapper .notice--error {
+    border: 1px solid rgb(233, 72, 72);
+    background-color: rgb(253, 247, 247);
+    color: red;
+}
+.login-wrapper .notice--error p { color: red; }

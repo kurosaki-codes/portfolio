@@ -1,0 +1,65 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-contact.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "CONTACT",
+    "settings": [],
+    "presets": [{ "name": "CONTACT" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="contact-section page-width scroll-trigger animate--fade-in">
+    <div class="contact-wrapper">
+        <h1 class="page-title">
+            CONTACT
+        </h1>
+
+        <div class="contact-container auth-container">
+            {% form 'contact' %}
+            {% if form.posted_successfully? %}
+                <div id="recover-success" class="notice notice--success" role="status" aria-live="polite">
+                    <p>
+                        お問い合わせありがとうございます。<br>
+                        内容を確認次第、メールにてご回答差し上げます。
+                    </p>
+                </div>
+            {% endif %}
+
+            <div class="floating-wrapper">
+                <input type="text" id="customerLastName" name="contact[姓]" class="floating-input" placeholder=" " required>
+                <label for="customerLastName" class="floating-label">姓</label>
+            </div>
+
+            <div class="floating-wrapper">
+                <input type="text" id="customerFirstName" name="contact[名]" class="floating-input" placeholder=" " required>
+                <label for="customerFirstName" class="floating-label">名</label>
+            </div>
+
+            <div class="floating-wrapper">
+                <input type="email" id="customerEmail" name="contact[email]" class="floating-input" placeholder=" " required>
+                <label for="customerEmail" class="floating-label">Email</label>
+            </div>
+
+            <div class="floating-wrapper">
+                <textarea id="contactFormMessage" name="contact[body]" class="floating-input" placeholder=" " required></textarea>
+                <label for="contactFormMessage" class="floating-label">お問い合わせ内容</label>
+            </div>
+
+            <button type="submit" class="submit--btn">
+                送信
+            </button>
+            {% endform %}
+        </div>
+    </div>
+</section>

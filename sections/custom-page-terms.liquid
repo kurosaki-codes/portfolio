@@ -1,0 +1,32 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-policies.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "利用規約",
+    "settings": [],
+    "presets": [{ "name": "利用規約" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="policy-section page-width scroll-trigger animate--fade-in">
+    <div class="policy-wrapper">
+        <h1 class="page-title">
+            利用規約
+        </h1>
+
+        <div class="policy-content">
+            {{ shop.terms_of_service }}
+        </div>
+    </div>
+</section>

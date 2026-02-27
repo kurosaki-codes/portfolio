@@ -1,0 +1,184 @@
+/* 
+    START: 初期設定
+*/
+.flavors-section {
+    
+}
+
+.flavors-wrapper {
+    
+}
+/* END: 初期設定 */
+
+
+/* 
+    START: フレーバーカード
+*/
+.flavors-wrapper .flavors-container {
+    margin-top: var(--sct-gap);
+}
+
+.flavors-wrapper .flavors-container h3 span { color: var(--clr-red); }
+
+.flavors-wrapper .flavors-container .flavors--text p {
+    margin: 16px 0;
+}
+
+.flavors-wrapper .flavors-container .clr--description {
+    display: flex;
+    align-items: center;
+}
+
+.flavors-wrapper .flavors-container .clr--description span {
+    display: block;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+}
+
+.flavors-wrapper .flavors-container .clr-description p {
+
+}
+
+.flavors-wrapper .flavors-container ul {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 40px;
+    margin-top: 16px;
+
+    --flavor-gap-x: 16px;
+    --flavor-gap-y: 32px;
+
+    gap: var(--flavor-gap-y) var(--flavor-gap-x);
+}
+
+.flavors-wrapper .flavors-container ul li {
+    width: calc((100% - calc(var(--flavor-gap-x) * 2)) / 3);
+    aspect-ratio: 4/3;
+    box-shadow: var(--box-shdw);
+    border-radius: 12px;
+}
+
+.flavors-wrapper .flavors-container ul .flavor--meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.flavors-wrapper .flavors-container ul .flavor--meta:hover img {
+    transform: scale(1.2) rotate(15deg);
+}
+
+.flavors-wrapper .flavors-container ul .p--title {
+    text-align: center;
+}
+
+.flavors-wrapper .flavors-container ul img {
+    width: 70%;
+    transition: transform 0.3s ease;
+}
+
+/* 
+ダイアログ */
+.flavors-wrapper dialog {
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+.flavors-wrapper .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flavors-wrapper .dialog-content {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.flavors-wrapper .flavor--name {
+    font-weight: 700;
+    font-size: 32px;
+}
+
+.flavors-wrapper .dialog-content .img-wrapper {
+    width: 100%;
+    margin-top: 32px;
+    padding: 40px 24px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: var(--box-shdw);
+}
+
+.flavors-wrapper .dialog-content img {
+    width: 80% !important;
+}
+
+.flavors-wrapper .flavor--description   { padding-top: 32px; }
+.flavors-wrapper .flavor--description p { text-align: left !important; }
+/* END: フレーバーカード */
+
+
+@media(max-width: 990px) {
+    .flavors-wrapper .flavors-container ul {
+        padding: 0 20px;
+
+        --flavor-gap-x: 8px;
+        --flavor-gap-y: 24px;
+        gap: var(--flavor-gap-y) var(--flavor-gap-x);
+    }
+
+    .flavors-wrapper .flavors-container ul li {
+        aspect-ratio: 4/5;
+    }
+
+    /* 
+    ダイアログ */
+    .flavors-wrapper  .flavor--name {
+        font-size: 24px;
+    }
+
+    .flavors-wrapper .dialog-content .img-wrapper {
+        margin-top: 24px;
+        padding: 32px 0;
+    }
+    .flavors-wrapper .dialog-content img { width: 70% !important; }
+
+    .flavors-wrapper .flavor--description { padding-bottom: 16px; }    
+}
+
+@media(max-width: 550px) {
+    .flavors-wrapper .flavors-container .flavors--text p {
+        margin: 8px 0;
+    }
+
+    .flavors-wrapper .flavors-container ul li {
+        width: calc((100% - calc(var(--flavor-gap-x) * 2)) / 2);
+        aspect-ratio: 4/5;
+    }
+}
+
+@media(max-width: 320px) {
+    .flavors-wrapper .flavors-container ul {
+        padding: 0 20px;
+
+        --flavor-gap-x: 8px;
+        --flavor-gap-y: 16px;
+        gap: var(--flavor-gap-y) var(--flavor-gap-x);
+    }
+
+    .flavors-wrapper .flavors-container ul li {
+        width: 100%;
+        aspect-ratio: 4/5;
+    }
+}

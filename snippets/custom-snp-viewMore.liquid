@@ -1,0 +1,9 @@
+<a href="{{ link }}" class="view-more">
+    {% if text %}{{ text }}{% else %}VIEW MORE{% endif %}
+    <img
+        src="{{ 'myicon-arrow.svg' | asset_url }}"
+        alt="矢印"
+        width="13" height="13"
+        class="arrow"
+    >
+</a>

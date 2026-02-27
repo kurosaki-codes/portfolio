@@ -1,0 +1,196 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-addresses.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "ADDRESSES",
+    "settings": [],
+    "presets": [{ "name": "ADDRESSES" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign count = 0
+    assign default_id = customer.default_address.id
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="address-section page-width scroll-trigger animate--fade-in">
+    <div class="address-wrapper">
+        <h1 class="page-title">
+            ADDRESSES
+        </h1>
+
+        {% comment %}
+            一覧
+        {% endcomment %}
+        <div class="address-container address--list is-active">
+            <ul>
+            {% for address in customer.addresses %}
+                {% if address.address1 != blank and address.zip != "〒" and address.country != "Japan 〒" %}
+                    {% assign count = count | plus: 1 %}
+                    <li class="tab-block">
+                        <div>
+                            <p class="p--title">住所{{ count }}{% if address.id == default_id %}（デフォルト）{% endif %}</p>
+                            <p>{{ address.name }}</p>
+                            <p>〒{{ address.zip }}</p>
+                            <p>{{ address.province }} {{ address.city }} {{ address.address1 }}</p>
+                            <p>{{ address.address2 }}</p>
+                            {% if address.phone != blank %}
+                                <p>{{ address.phone }}</p>
+                            {% endif %}
+                        </div>
+                        
+                        <a href="{{ routes.account_addresses_url }}#id{{ address.id }}" class="a--link btn--edit" data-address-id="{{ address.id }}">編集</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            </ul>
+
+            <button type="button" class="a--link btn--add">＋お届け先を追加する</button>
+
+            {% render 'custom-snp-viewMore', link: routes.account_url, text: 'マイページへ戻る' %}
+        </div>
+
+        {% comment %}
+            追加
+        {% endcomment %}
+        <div class="address-container auth-container address--add">
+            {% form 'customer_address', customer.new_address %}
+                {% comment %} 姓名 {% endcomment %}
+                <div class="floating-wrapper">
+                    <input type="text" id="CustomerLastName" name="customer[last_name]" class="floating-input" placeholder=" " value="" required>
+                    <label for="CustomerLastName" class="floating-label">姓</label>
+                </div>
+                <div class="floating-wrapper">
+                    <input type="text" id="CustomerFirstName" name="customer[first_name]" class="floating-input" placeholder=" " value="" required>
+                    <label for="CustomerFirstName" class="floating-label">名</label>
+                </div>
+
+                {% comment %} 郵便番号 {% endcomment %}
+                <div class="floating-wrapper">
+                    <input type="text" id="CustomerZip" name="address[zip]" class="floating-input" placeholder=" " value="" required>
+                    <label for="CustomerZip" class="floating-label">郵便番号</label>
+                </div>
+
+                {% comment %} 都道府県 {% endcomment %}
+                <div class="floating-wrapper">
+                    <input type="text" id="CustomerProvince" name="address[province]" class="floating-input" placeholder=" " value="" required>
+                    <label for="CustomerProvince" class="floating-label">都道府県</label>
+                </div>
+
+                {% comment %} 市区町村 {% endcomment %}
+                <div class="floating-wrapper">
+                    <input type="text" id="CustomerCity" name="address[city]" class="floating-input" placeholder=" " value="" required>
+                    <label for="CustomerCity" class="floating-label">市区町村</label>
+                </div>
+
+                {% comment %} 住所１ {% endcomment %}
+                <div class="floating-wrapper">
+                    <input type="text" id="CustomerAddress1" name="address[address1]" class="floating-input" placeholder=" " value="" required>
+                    <label for="CustomerAddress1" class="floating-label">番地</label>
+                </div>
+
+                {% comment %} 住所２ {% endcomment %}
+                <div class="floating-wrapper">
+                    <input type="text" id="CustomerAddress2" name="address[address2]" class="floating-input" placeholder=" " value="" required>
+                    <label for="CustomerAddress2" class="floating-label">建物名・部屋番号</label>
+                </div>
+
+                {% comment %} 電話番号 {% endcomment %}
+                <div class="floating-wrapper">
+                    <input type="text" id="CustomerPhone" name="address[phone]" class="floating-input" placeholder=" " value="" required>
+                    <label for="CustomerPhone" class="floating-label">電話番号</label>
+                </div>
+
+                <input type="hidden" name="address[country]" value="Japan">
+
+                {% comment %} デフォルトチェックボックス {% endcomment %}
+                <div class="custom-checkbox">
+                    <input id="AddressDefault" type="checkbox" name="address[default]">
+                    <label for="AddressDefault">この住所をデフォルトに指定する</label>
+                </div>
+
+                <button class="btn submit--btn" type="submit">登録</button>
+            {% endform %}
+
+            <button type="button" class="btn btn--list">一覧へ戻る</button>
+        </div>
+
+        {% comment %}
+            編集
+        {% endcomment %}
+        <div class="address-container auth-container address--edit">
+            {% for address in customer.addresses %}
+                <div class="address--edit-block" data-address-id="{{ address.id }}" hidden>
+                    {% form 'customer_address', address %}
+                        {% comment %} 姓名 {% endcomment %}
+                        <div class="floating-wrapper">
+                            <input type="text" id="CustomerLastName" name="customer[last_name]" class="floating-input" placeholder=" " value="{{ address.last_name }}" required>
+                            <label for="CustomerLastName" class="floating-label">姓</label>
+                        </div>
+                        <div class="floating-wrapper">
+                            <input type="text" id="CustomerFirstName" name="customer[first_name]" class="floating-input" placeholder=" " value="{{ address.first_name }}" required>
+                            <label for="CustomerFirstName" class="floating-label">名</label>
+                        </div>
+
+                        {% comment %} 郵便番号 {% endcomment %}
+                        <div class="floating-wrapper">
+                            <input type="text" id="CustomerZip" name="address[zip]" class="floating-input" placeholder=" " value="{{ address.zip }}" required>
+                            <label for="CustomerZip" class="floating-label">郵便番号</label>
+                        </div>
+
+                        {% comment %} 都道府県 {% endcomment %}
+                        <div class="floating-wrapper">
+                            <input type="text" id="CustomerProvince" name="address[province]" class="floating-input" placeholder=" " value="{{ address.province }}" required>
+                            <label for="CustomerProvince" class="floating-label">都道府県</label>
+                        </div>
+
+                        {% comment %} 市区町村 {% endcomment %}
+                        <div class="floating-wrapper">
+                            <input type="text" id="CustomerCity" name="address[city]" class="floating-input" placeholder=" " value="{{ address.city }}" required>
+                            <label for="CustomerCity" class="floating-label">市区町村</label>
+                        </div>
+
+                        {% comment %} 住所１ {% endcomment %}
+                        <div class="floating-wrapper">
+                            <input type="text" id="CustomerAddress1" name="address[address1]" class="floating-input" placeholder=" " value="{{ address.address1 }}" required>
+                            <label for="CustomerAddress1" class="floating-label">番地</label>
+                        </div>
+
+                        {% comment %} 住所２ {% endcomment %}
+                        <div class="floating-wrapper">
+                            <input type="text" id="CustomerAddress2" name="address[address2]" class="floating-input" placeholder=" " value="{{ address.address2 }}" required>
+                            <label for="CustomerAddress2" class="floating-label">建物名・部屋番号</label>
+                        </div>
+
+                        {% comment %} 電話番号 {% endcomment %}
+                        <div class="floating-wrapper">
+                            <input type="text" id="CustomerPhone" name="address[phone]" class="floating-input" placeholder=" " value="{{ address.phone }}" required>
+                            <label for="CustomerPhone" class="floating-label">電話番号</label>
+                        </div>
+
+                        <input type="hidden" name="address[country]" value="Japan">
+
+                        {% comment %} デフォルトチェックボックス {% endcomment %}
+                        <div class="custom-checkbox">
+                            <input id="AddressDefault{{ forloop.index }}" type="checkbox" name="address[default]" {% if address.id == default_id %}checked{% endif %}>
+                            <label for="AddressDefault{{ forloop.index }}">この住所をデフォルトに指定する</label>
+                        </div>
+
+                        <button class="btn submit--btn" type="submit">更新</button>
+                    {% endform %}
+
+                    <button type="button" class="btn btn--list">一覧へ戻る</button>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="{{ 'custom-page-addresses.js' | asset_url }}" defer="defer"></script>
+</section>

@@ -1,0 +1,188 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-productDetail.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "商品詳細",
+    "settings": [],
+    "presets": [{ "name": "商品詳細" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign p      = product.metafields.custom
+    assign width  = p.width
+    assign height = p.height
+    assign length = p.length
+    assign weight = p.weight
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="detail-section scroll-trigger animate--fade-in">
+    <div class="detail-wrapper page-width">
+        {% comment %} 
+            商品画像
+        {% endcomment %}
+        {% comment %} PC {% endcomment %}
+        <div class="product-imgs imgs--pc">
+            {% for image in product.images %}
+                <img
+                    src="{{ image | image_url: width: 800 }}"
+                    alt="{{ product.title | escape }}"
+                    width="" height=""
+                >
+            {% endfor %}
+        </div>
+
+        {% comment %} スマホ {% endcomment %}
+        <div class="product-imgs imgs--sp">
+            {% comment %} 
+                メインスワイパー 
+            {% endcomment %}
+            <div class="swiper product-imgs-swiper">
+                <div class="swiper-wrapper">
+                    {% for image in product.images %}
+                    <div class="swiper-slide">
+                        <img
+                            src="{{ image | image_url: width: 1000 }}"
+                            alt="{{ product.title | escape }}"
+                            width="" height=""
+                        >
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+
+            {% comment %} 
+                サムネイルスワイパー 
+            {% endcomment %}
+            <div class="swiper product-thumbs-swiper">
+                <div class="swiper-wrapper">
+                    {% for image in product.images %}
+                    <div class="swiper-slide">
+                        <img
+                            src="{{ image | image_url: width: 200 }}"
+                            alt="{{ product.title | escape }}"
+                            width="" height=""
+                        >
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% comment %}
+            商品概要 
+        {% endcomment %}
+        <div class="detail-txts">
+            <h1 class="page-title">
+                {{ product.title }}
+            </h1>
+            <p class="product-price">{{ product.price | money }}(税込)</p>
+
+            <p class="product-contents">
+                {% for content in product.metafields.custom.content.value %}
+                    {{ content }}
+                    {% assign mod = forloop.index | modulo: 2 %}
+                    {% if mod == 0 %}
+                        <br>
+                    {% endif %}
+                {% endfor %}
+            </p>
+
+            {% form 'product', product, class: 'cart-add' %}
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                <input type="hidden" name="return_to" value="/cart">
+
+                {% if product.available %}
+                    <button type="submit" name="add" class="submit--btn available">
+                        カートに入れる
+                        <img
+                            src="{{ 'myicon-cart--empty-wht.svg' | asset_url }}" alt="カート"
+                            width="" height=""
+                        >
+                    </button>
+                {% else %}
+                    <button type="button" class="submit--btn not-available" disabled>
+                        売り切れ
+                    </button>
+                {% endif %}
+            {% endform %}
+
+            <div class="product-description">{{ product.description }}</div>
+
+            <div class="product-info">
+                <div class="info">
+                    <p class="p--title">サイズ<small>(1個当たり)</small></p>
+                    <p>{{ width }}cm x {{ height }}cm x {{ length }}cm x {{ weight }}g</p>
+                </div>
+
+                <div class="info">
+                    <p class="p--title">特定原材料</p>
+                    <p>{{ product.metafields.custom.allergens.value | join: '、' }}</p>
+                    <p>※各種栄養成分の表記は<a href="/pages/faq#faq-nutrition" class="a--link">こちら</a></p>
+                </div>
+
+                <div class="info">
+                    <p class="p--title">賞味期限</p>
+                    <p>解凍後、2日以内にお召し上がりください。</p>
+                </div>
+
+                <div class="info">
+                    <p class="p--title">保管方法</p>
+                    <p>冷凍保存</p>
+                </div>
+
+                <div class="info">
+                    <p class="p--title">解凍方法</p>
+                    <p>冷蔵庫で解凍してください。</p>
+                </div>
+
+                <div class="info">
+                    <p class="p--title">発送方法</p>
+                    <p>クール便(ヤマト運輸)</p>
+                </div>
+            </div>
+
+            <div class="sns-container">
+                <p class="p--title">SHARE</p>
+                <div class="sns-icons">
+                    <a href="https://www.instagram.com/onino_oyatsu/"
+                    target="_blank" rel="noopener">
+                        <img
+                            src="{{ 'myicon-instagram-blk.svg' | asset_url }}" alt="Instagram"
+                            width="" height=""
+                            class=""
+                        >
+                    </a>
+
+                    <a href="https://twitter.com/intent/tweet?url={{ canonical_url | url_encode }}&text={{ product.title | url_encode }}"
+                    target="_blank" rel="noopener">
+                        <img
+                            src="{{ 'myicon-twitter.svg' | asset_url }}" alt="Twitter"
+                            width="" height=""
+                            class=""
+                        >
+                    </a>
+
+                    <a href="https://social-plugins.line.me/lineit/share?url={{ canonical_url | url_encode }}"
+                    target="_blank" rel="noopener">
+                        <img
+                            src="{{ 'myicon-line.svg' | asset_url }}" alt="LINE"
+                            width="" height=""
+                            class=""
+                        >
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ 'custom-page-productDetail.js' | asset_url }}" defer="defer"></script>
+</section>

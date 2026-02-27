@@ -1,0 +1,71 @@
+/* 
+    START：初期化
+*/
+.address-section {
+
+}
+
+.address-wrapper {
+    
+}
+
+/* 
+表示・非表示制御 */
+.address-wrapper .address-container {
+    display: none;
+}
+
+.address-wrapper .address-container.is-active {
+    display: block;
+}
+
+.address-wrapper .address-container {
+    margin: 0 auto;
+    max-width: 480px;
+    width: 100%;
+}
+
+.address-wrapper .tab-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border: 1px solid #000;
+    padding: 16px;
+}
+/* END：初期化 */
+
+
+/* 
+    START：一覧
+*/
+.address-wrapper .address--list ul {
+    gap: 32px;
+    display: flex;
+    flex-direction: column;
+}
+
+.address-wrapper .btn--list {
+    margin: 32px auto 0;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+.address-wrapper .btn--list:hover { opacity: 0.5; }
+/* END：一覧 */
+
+
+/* 
+    START：追加
+*/
+.address-wrapper .btn--add {
+    margin: 32px auto 0;
+    display: block;
+}
+/* END：追加 */
+
+
+@media(max-width: 990px) {
+    .address-wrapper .address-container {
+
+    }
+}

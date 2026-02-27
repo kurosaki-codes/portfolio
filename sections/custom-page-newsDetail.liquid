@@ -1,0 +1,71 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-newsDetail.css' | asset_url | stylesheet_tag }}
+{{ 'custom-component-tags.css'  | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "NEWS DETAIL",
+    "settings": [],
+    "presets": [{ "name": "NEWS DETAIL" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign popup    = section.settings.popup
+    assign news_tag = article.tags[0]
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="news-detail-section page-width scroll-trigger animate--fade-in">
+    <div class="news-detail-wrapper">
+        <h1 class="page-title">
+            NEWS
+        </h1>
+
+        <div class="news-container">
+            <h2 class="p--title">
+                <span style="display: flex; align-items: center; gap: 16px;">
+                    <span class="news-tag tag-{{ news_tag | handleize }}">{{ news_tag }}</span>
+                    <span>{{ article.title }}</span>                    
+                </span>
+                <span class="p--date">{{ article.published_at | date: "%Y-%m-%d" }}</span>
+            </h2>
+
+            <div class="content-wrapper">
+                {{ article.content }}    
+            </div>
+
+            {% liquid
+                assign now    = 'now' | date: '%s' | plus: 0
+                assign s_date = popup.start_date | date: '%s' | plus: 0
+                assign e_date = popup.end_date   | date: '%s' | plus: 0 | plus: 86399
+            %}
+
+            {% if s_date <= now and now <= e_date %}
+                {% unless article.tags[0] == 'POP UP' %}
+                <br>
+                <hr>
+                    <p>
+                        <strong>📍現在の出店情報</strong><br>
+                        <img
+                            src="{{ popup.image | image_url }}" alt="{{ popup.location }}"
+                            width="" height=""
+                        >
+                        場所：{{ popup.location }}<br>
+                        期間：{{ popup.start_date | date: "%Y年%m月%d日" }}～{{ popup.end_date | date: "%Y年%m月%d日" }}<br>
+                        営業時間：{{ popup.open_hours }}<br>
+                        URL：<a href="{{ popup.url }}" target="_blank">{{ popup.url }}</a><br>
+                    </p>
+                <hr>
+                {% endunless %}
+            {% endif %}
+
+            {% render 'custom-snp-viewMore', link: '/blogs/news', text: '一覧へ戻る' %}
+        </div>
+    </div>
+</section>

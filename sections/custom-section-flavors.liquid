@@ -1,0 +1,188 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-section-flavors.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "FLAVORS",
+    "settings": [
+        { "type": "header", "content": "注意点" },
+        { "type": "paragraph", "content": "新種類のお菓子（チーズケーキサンド以外）を追加する際にはコード内で" },
+        { "type": "paragraph", "content": "1. cheesecake_sandwiches同様に変数を定義" },
+        { "type": "paragraph", "content": "2. flavors_containerを丸っとコピペ" },
+        { "type": "paragraph", "content": "3. h3タグ, pタグ内を書き換え、for文内のループ条件を変更" },
+
+        { "type": "header", "content": "カラー設定" },
+        { "type": "color", "id": "color_standard", "label": "定番商品カラー",     "default": "#F5F2EE" },
+        { "type": "color", "id": "color_seasonal", "label": "期間限定商品カラー",   "default": "#FFECC3" },
+        { "type": "color", "id": "color_premium",  "label": "プレミアム商品カラー", "default": "#D4AF37" }
+    ],
+    "presets": [{ "name": "FLAVORS" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign cheesecake_sandwiches = shop.metaobjects['cheesecake_sandwiches'].values | sort: "order"
+    assign financiers            = shop.metaobjects['financiers'].values            | sort: "order"
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="flavors-section scroll-trigger animate--fade-in">
+    <div class="flavors-wrapper">
+        {% comment %} 
+            チーズケーキサンド 
+        {% endcomment %}
+        <div class="flavors-container">
+            <div class="page-width">
+                <div class="flavors--text">
+                    <h3>オにの<span>チーズケーキサンド</span></h3>
+                    <p>
+                        オにのチーズケーキサンドは、手のひらサイズのご褒美。<br>
+                        濃厚なチーズケーキを、やさしいクッキーで包みました。
+                    </p>
+                </div>
+
+                <div class="clr--description">
+                    <span style="background-color: {{ section.settings.color_standard }};"> </span>
+                    <p>・・・定番商品</p>
+                </div>
+
+                <div class="clr--description">
+                    <span style="background-color: {{ section.settings.color_seasonal }};"> </span>
+                    <p>・・・期間限定商品</p>
+                </div>
+            </div>
+
+            <ul>
+                {% for cs in cheesecake_sandwiches %}
+                    {% liquid
+                        if cs.standard == true
+                            assign bg_color = section.settings.color_standard
+                        elsif cs.seasonal == true
+                            assign bg_color = section.settings.color_seasonal
+                        elsif cs.premium == true
+                            assign bg_color = section.settings.color_premium
+                        endif
+                    %}
+                    <li class="flavor" style="background-color: {{ bg_color }};">
+                        <div class="flavor--meta">
+                            <p class="p--title">{{ cs.title }}</p>
+
+                            <img
+                                src="{{ cs.image | image_url: width: 500 }}" alt="{{ cs.title }}"
+                                width="" height=""
+                            >
+                        </div>
+
+                        <dialog>
+                            <div class="dialog-header">
+                                <div class="dummy"> </div>
+                                <button class="close--btn" type="button">
+                                    <img
+                                        src="{{ 'myicon-close.svg' | asset_url }}" alt=""
+                                        width="" height=""
+                                    >
+                                </button>
+                            </div>
+
+                            <div class="dialog-content">
+                                <h4 class="flavor--name">{{ cs.title }}</h4>
+
+                                <div class="img-wrapper" style="background-color: {{ bg_color }};">
+                                    <img
+                                        src="{{ cs.image | image_url: width: 500 }}" alt="{{ cs.title }}"
+                                        width="" height=""
+                                    >
+                                </div>
+
+                                <div class="flavor--description">{{ cs.description | metafield_tag }}</div>
+                            </div>
+                        </dialog>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        {% comment %} 
+            フィナンシェ 
+        {% endcomment %}
+        {% comment %}
+        <div class="flavors-container">
+            <div class="page-width">
+                <div class="flavors--text">
+                    <h3>オにの<span>フィナンシェ</span></h3>
+                    <p>
+                    バターの重さを控えめに、素材本来の個性を引き立てて焼き上げました。 <br>
+                    しっとりとした食感と、飽きのこない軽やかな食べ心地のハーモニーを、ぜひお気に入りの一杯とともにお楽しみください。
+                    </p>
+                </div>
+
+                <div class="clr--description">
+                    <span style="background-color: {{ section.settings.color_standard }};"> </span>
+                    <p>・・・定番商品</p>
+                </div>
+
+                <div class="clr--description">
+                    <span style="background-color: {{ section.settings.color_seasonal }};"> </span>
+                    <p>・・・期間限定商品</p>
+                </div>
+            </div>
+
+            <ul>
+                {% for fn in financiers %}
+                    {% liquid
+                        if fn.standard == true
+                            assign bg_color = section.settings.color_standard
+                        elsif fn.seasonal == true
+                            assign bg_color = section.settings.color_seasonal
+                        elsif fn.premium == true
+                            assign bg_color = section.settings.color_premium
+                        endif
+                    %}
+                    <li class="flavor" style="background-color: {{ bg_color }};">
+                        <div class="flavor--meta">
+                            <p class="p--title">{{ fn.title }}</p>
+
+                            <img
+                                src="{{ fn.image | image_url: width: 500 }}" alt="{{ fn.title }}"
+                                width="" height=""
+                            >
+                        </div>
+
+                        <dialog>
+                            <div class="dialog-header">
+                                <div class="dummy"> </div>
+                                <button class="close--btn" type="button">
+                                    <img
+                                        src="{{ 'myicon-close.svg' | asset_url }}" alt=""
+                                        width="" height=""
+                                    >
+                                </button>
+                            </div>
+
+                            <div class="dialog-content">
+                                <h4 class="flavor--name">{{ fn.title }}</h4>
+
+                                <div class="img-wrapper" style="background-color: {{ bg_color }};">
+                                    <img
+                                        src="{{ fn.image | image_url: width: 500 }}" alt="{{ fn.title }}"
+                                        width="" height=""
+                                    >
+                                </div>
+
+                                <div class="flavor--description">{{ fn.description | metafield_tag }}</div>
+                            </div>
+                        </dialog>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>        
+        {% endcomment %}
+    </div>
+
+    <script src="{{ 'custom-section-flavors.js' | asset_url }}" defer="defer"></script>
+</section>

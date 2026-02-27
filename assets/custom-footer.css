@@ -1,0 +1,136 @@
+footer {
+    background-color: var(--clr-red);
+}
+
+footer p,
+footer a,
+footer .p--title {
+    color: #fff;
+}
+
+footer a       { transition: opacity 0.3s ease; }
+footer a:hover { opacity: 0.7; }
+
+.custom-footer-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 0 30px;
+}
+
+/* 
+ロゴ */
+.custom-footer-wrapper .logo {
+   margin: 0 auto;
+}
+
+.custom-footer-wrapper .logo img {
+    
+}
+
+/* 
+SNS */
+.custom-footer-wrapper .sns-icons {
+    display: flex;
+    gap: 30px;
+    margin-top: 32px;
+}
+
+/* 
+メニュー */
+.custom-footer-wrapper .footer-menus {
+    display: flex;
+    gap: 60px;
+    margin-top: 64px;
+}
+
+.custom-footer-wrapper .menu-title { display: none; }
+
+.custom-footer-wrapper .menus {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.custom-footer-wrapper .arrow--btn { display: none; }
+
+/* 
+サイト名 */
+.custom-footer-wrapper .comp-name {
+    margin-top: 80px;
+}
+
+@media(max-width: 990px) {
+    .custom-footer-wrapper {
+        padding: 30px 0;
+    }
+
+    /* 
+    ロゴ */
+    .custom-footer-wrapper .logo {
+
+    }
+
+    .custom-footer-wrapper .logo img {
+        width: 160px;
+        height: auto;
+    }
+
+    /* 
+    SNS */
+    .custom-footer-wrapper .sns-icons {
+
+    }
+
+    .custom-footer-wrapper .sns-icons img {
+        width: 35px;
+        height: auto;
+    }
+
+    /* 
+    メニュー */
+    .custom-footer-wrapper .footer-menus {
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        margin-top: 50px;
+    }
+
+    .custom-footer-wrapper .menu-wrapper {
+        border-bottom: 1px solid #fff;
+        padding: 16px;
+        cursor: pointer;
+    }
+    .custom-footer-wrapper .menu-wrapper:first-of-type { padding-top: 0; }
+
+    .custom-footer-wrapper .menu-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .custom-footer-wrapper .menu-wrapper.is-open .arrow--btn { transform: rotate(90deg); }
+    .custom-footer-wrapper .menu-wrapper.is-open .menus      { max-height: 150px; }
+    .custom-footer-wrapper .p--title   { }
+    .custom-footer-wrapper .arrow--btn { transition: transform 0.5s ease; }
+
+    .custom-footer-wrapper .menus {
+        overflow: hidden;
+        margin-top: 0;
+        max-height: 0;
+        transition: max-height 0.5s ease;
+    }
+
+    .custom-footer-wrapper .arrow--btn { display: flex; }
+    .custom-footer-wrapper .menus li   { }
+    .custom-footer-wrapper .menus li::before {
+        content: "ー ";
+        color: #fff;
+    }
+
+    /* 
+    サイト名 */
+    .custom-footer-wrapper .comp-name { }
+}

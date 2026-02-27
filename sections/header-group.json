@@ -1,0 +1,1 @@
+{"name":"t:sections.header.name","type":"header","sections":{"header":{"type":"custom-header","name":"カスタムヘッダー","settings":{"header_height_pc":65,"header_height_sp":75}},"custom_drawer_eK63RD":{"type":"custom-drawer","disabled":true,"name":"ドロワー","settings":{}}},"order":["header","custom_drawer_eK63RD"]}

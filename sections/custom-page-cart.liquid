@@ -1,0 +1,182 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-cart.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "CART",
+    "settings": [
+        { "type": "image_picker", "id": "image", "label": "画像" }
+    ],
+    "presets": [{ "name": "CART" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="cart-section page-width scroll-trigger animate--fade-in">
+    <div class="cart-wrapper">
+        {% if cart.item_count == 0 %}
+            <h1 class="page-title">
+                カートの中身が<br class="br--sp">空です
+            </h1>
+
+            {% render 'custom-snp-viewMore' link: routes.collections_url, text: '商品を見る' %}
+        {% else %}
+            <h1 class="page-title">
+                CART
+            </h1>
+
+            <div class="cart-container">
+                {% comment %} タイトル行 {% endcomment %}
+                <div class="cart-header">
+                    <p>商品</p>
+                    <p class="dummy"> </p>
+                    <p>数量</p>
+                    <p class="header-total">合計(税込)</p>
+                </div>
+
+                {% for item in cart.items %}
+                    <div class="cart-form">
+                        <input type="hidden" name="" value="">
+
+                        <div class="product">
+                            {% comment %} 商品画像 {% endcomment %}
+                            <a class="product-img" href="{{ item.url }}">
+                                <img
+                                    src="{{ item.image | image_url: width: 800 }}" 
+                                    alt="{{ item.product.title }}" 
+                                    width="" height=""
+                                >
+                            </a>
+
+                            {% comment %} 商品名・単価 {% endcomment %}
+                            <a class="product-info" href="{{item.url }}">
+                                <p class="p--title product-name">{{ item.product.title }}</p>
+                                <p class="product-price">{{ item.price | money }}(税込)</p>
+                            </a>
+
+                            {% comment %} 数量 {% endcomment %}
+                            <div class="qty-wrapper">
+                                <form class="qty-container" method="post" action="{{ routes.cart_change_url }}">
+                                    <input type="hidden" name="id" value="{{ item.key }}">
+                                    <input type="hidden" name="return_to" value="/cart">
+
+                                    <button class="qty-btn decrease" type="button">－</button>
+                                    <input  class="qty-input"        type="number" name="quantity" value="{{ item.quantity }}" min="1" max="5" inputmode="numeric">
+                                    <button class="qty-btn increase" type="button">＋</button>
+                                </form>
+
+                                <form class="delete-form" method="post" action="{{ routes.cart_change_url }}">
+                                    <input  type="hidden" name="id" value="{{ item.key }}">
+                                    <input type="hidden"  name="return_to" value="/cart">
+
+                                    <button class="delete-btn" type="submit" name="quantity" value="0" data-delay="80">
+                                        <img src="{{ 'icon-remove.svg' | asset_url }}" width="23" height="23" alt="削除">
+                                    </button>
+                                </form>
+                            </div>
+
+                            {% comment %} 合計 {% endcomment %}
+                            <p class="product-total">
+                                {{ item.line_price | money }}
+                            </p>
+                        </div>
+                    </div>
+                {% endfor %}
+
+                <div class="sub-infos">
+                    {% comment %} Grid 1 {% endcomment %}
+                    <form class="grid-left" action="{{ routes.cart_url }}" method="POST">
+                        <div class="form-block">
+                            <p class="p--title">送料について</p>
+                            <p>※配送料は地域によって異なります。詳しくは<a href="/pages/shipping" class="a--link">こちら</a>。</p>
+                            <p>※配送料はお会計時に加算されます。</p>
+                        </div>
+
+                        <div class="form-block">
+                            <p class="p--title">プライバシーポリシーについて</p>
+                            <p>お会計に進まれる前に、当サイトの<a href="/pages/privacy-policy" class="a--link">プライバシーポリシー</a>をご確認ください。</p>
+                        </div>
+
+                        {% liquid
+                            assign today         = 'now' | date: '%s'
+                            assign delivery_date = today | plus: 259200 | date: "%Y-%m-%d"
+                        %}
+                        <div class="form-block option-block">
+                            <p class="p--title">お届け日指定</p>
+                            <div class="input-wrapper">
+                                <input type="text" id="delivery-due" name="attributes[配送希望日]"
+                                    value="{{ cart.attributes['配送希望日'] | default: delivery_date }}" placeholder="指定なし"
+                                >
+                            </div>
+                            <p>※指定なしの場合、最短お届け日 {{ delivery_date | date: "%m月%d日" }} にお届けいたします。</p>
+                        </div>
+                        
+                        {% comment %}
+                        年末年始になったら使えるやつ 
+                        {% liquid
+                            assign today_ts  = 'now'        | date: '%s'
+                            assign switch_ts = '2025-12-28' | date: '%s'
+                            assign base_ts   = today_ts     | plus: 259200
+                        %}
+                        <div class="form-block option-block">
+                            <p class="p--title">お届け日指定</p>
+                            <div class="input-wrapper">
+                                {% if today_ts >= switch_ts %}
+                                    <input type="text" id="delivery-due" name="attributes[配送希望日]" value="2026-01-05" placeholder="指定なし">
+                                {% else %}
+                                    <input type="text" id="delivery-due" name="attributes[配送希望日]" value="{{ base_ts | date: '%Y-%m-%d' }}" placeholder="指定なし">
+                                {% endif %}
+                            </div>
+
+                            {% if today_ts >= switch_ts %}
+                                <p>※指定なしの場合、最短お届け日 01月05日 にお届けいたします。</p>
+                            {% else %}
+                                <p>※指定なしの場合、最短お届け日 {{ base_ts | date: '%m月%d日' }} にお届けいたします。</p>
+                            {% endif %}
+                        </div>
+                        {% endcomment %}
+
+                        <div class="form-block option-block">
+                            <p class="p--title">配送時間指定</p>
+                            <div class="input-wrapper">
+                                <select name="attributes[配送時間指定]">
+                                    <option value="指定なし"   {% if cart.attributes['配送時間指定'] == blank or cart.attributes['配送時間指定'] == '指定なし' %}selected{% endif %}>指定なし</option>
+                                    <option value="午前中"     {% if cart.attributes['配送時間指定'] == '午前中' %}selected{% endif %}>午前中</option>
+                                    <option value="14時～16時" {% if cart.attributes['配送時間指定'] == '14時～16時' %}selected{% endif %}>14時～16時</option>
+                                    <option value="16時～18時" {% if cart.attributes['配送時間指定'] == '16時～18時' %}selected{% endif %}>16時～18時</option>
+                                    <option value="18時～20時" {% if cart.attributes['配送時間指定'] == '18時～20時' %}selected{% endif %}>18時～20時</option>
+                                    <option value="19時～21時" {% if cart.attributes['配送時間指定'] == '19時～21時' %}selected{% endif %}>19時～21時</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="purchase-btn-wrapper">
+                            <span class="total--sp">合計 {{ cart.total_price | money }}(税込) </span>
+                            <button type="submit" name="checkout" class="purchase-btn link-more">
+                                <span class="total-amount">
+                                    <span>
+                                        <span class="total--pc">合計 {{ cart.total_price | money }}(税込)</span>
+                                        <span class="total--pc">お会計へ</span>
+                                        <span class="total--sp" style="padding-bottom: 0;">お会計へ進む</span>
+                                    </span>
+                                </span>
+                                {% render 'custom-snp-loader' %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ 'custom-page-cart.js' | asset_url }}" defer="defer"></script>
+</section>

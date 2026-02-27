@@ -1,0 +1,24 @@
+.oni--red { animation: ira-ira 2s steps(2, end) infinite; }
+.oni--ylw { animation: fuwa-fuwa 1.6s ease-in-out infinite alternate; }
+.oni--blu { animation: yura-yura 3s   ease-in-out infinite alternate; }
+.oni--pnk { animation: fura-fura 1.3s   ease-in-out infinite alternate; }
+
+@keyframes ira-ira {
+    0%   { transform: rotate(-15deg); }
+    100% { transform: rotate(50deg);  }
+}
+
+@keyframes fuwa-fuwa {
+    0%   { transform: translateY(-10%); }
+    100% { transform: translateY(10%);  }
+}
+
+@keyframes yura-yura {
+    0%   { transform: rotate(-15deg); }
+    100% { transform: rotate(15deg);  }
+}
+
+@keyframes fura-fura {
+    0%   { transform: translateX(-5%); }
+    100% { transform: translateX(5%);  }
+}

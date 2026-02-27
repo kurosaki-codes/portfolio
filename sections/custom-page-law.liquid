@@ -1,0 +1,32 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-policies.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "特定商取引法に基づく表記",
+    "settings": [],
+    "presets": [{ "name": "特定商取引法に基づく表記" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="policy-section page-width scroll-trigger animate--fade-in">
+    <div class="policy-wrapper">
+        <h1 class="page-title">
+            特定商取引法に<br class="br--sp">基づく表記
+        </h1>
+
+        <div class="policy-content">
+            {{ shop.legal_notice }}
+        </div>
+    </div>
+</section>

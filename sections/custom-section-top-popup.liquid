@@ -1,0 +1,84 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-section-top-popup.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "6.POP UP",
+    "settings": [
+        { "type": "metaobject", "id": "popup", "label": "POPUP", "metaobject_type": "latest_pop_up" },
+    ],
+    "presets": [{ "name": "6.POP UP" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign popup = section.settings.popup
+
+    assign now        = 'now'            | date: '%s' | plus: 0
+    assign s_date_raw = popup.start_date | date: '%s' | plus: 0
+    assign s_date     = s_date_raw       | minus: 604800
+    assign e_date     = popup.end_date   | date: '%s' | plus: 86399
+%}
+
+
+{% comment %} HTML {% endcomment %}
+{% if s_date <= now and now <= e_date %}
+<section class="popup-section page-width scroll-trigger animate--fade-in section-gap">
+    <div class="popup-wrapper">
+        {% comment %} 
+            左グリッド（Googleマップ） 
+        {% endcomment %}
+        <div class="grid--left">
+            <h2 class="section-title title--sp">
+                POP UP
+            </h2>
+
+            <div class="map-wrapper">
+                <iframe
+                    src="https://www.google.com/maps?q={{ popup.location }}&output=embed"
+                    width="100%" height="100%" style="border: 0;" 
+                    allowfullscreen=""
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+        {% comment %} 
+            右グリッド（テキスト）
+        {% endcomment %}
+        <div class="grid--right">
+            <h2 class="section-title title--pc">
+                POP UP
+            </h2>
+
+            <div class="popup-texts">
+                <ul>
+                    <li>
+                        <p class="popup-tag">場所</p>
+                        <p>{{ popup.location }}</p>
+                    </li>
+
+                    <li>
+                        <p class="popup-tag">期間</p>
+                        <p>{{ popup.start_date | date: "%Y-%m-%d" }}～{{ popup.end_date | date: "%Y-%m-%d" }}</p>
+                    </li>
+
+                    <li>
+                        <p class="popup-tag">営業時間</p>
+                        <p>{{ popup.open_hours }}</p>
+                    </li>
+
+                    <li>
+                        <p class="popup-tag">URL</p>
+                        <a href="{{ popup.url }}" class="a--link" style="overflow-wrap: anywhere;">{{ popup.url }}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}

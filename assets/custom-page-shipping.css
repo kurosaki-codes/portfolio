@@ -1,0 +1,79 @@
+.fee-table {
+
+}
+
+.fee-table .fee-header {
+    margin-top: 24px;
+}
+
+.fee-table .fee-header,
+.fee-table .fee-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 240px;
+    align-items: center;
+}
+
+.fee-table .fee-header p,
+.fee-table .fee-row p {
+    margin: 0;
+    padding: 1rem 1.5rem;
+}
+
+.fee-table .fee-header {
+    background-color: #f5f5f5;
+    border-top: 1px solid #000;
+    border-bottom: 2px solid #000;
+    font-weight: 600;
+}
+
+.fee-table .fee-row {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.fee-table .fee-row:nth-child(odd) {
+    background-color: #fafafa;
+}
+
+/*
+1列目：地域
+*/
+.fee-table .fee-header p:nth-child(1),
+.fee-table .fee-row p:nth-child(1) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/*
+2列目：都道府県
+*/
+.fee-table .fee-header p:nth-child(2),
+.fee-table .fee-row p:nth-child(2) {
+    
+}
+
+/*
+3列目：送料
+*/
+.fee-table .fee-header p:nth-child(3),
+.fee-table .fee-row p:nth-child(3) {
+    text-align: right;
+    font-weight: 600;
+}
+
+@media (max-width: 990px) {
+    .fee-table {
+        width: 100%;
+    }
+
+    .fee-table .fee-header,
+    .fee-table .fee-row {
+        grid-template-columns: 80px 1fr 100px;
+        gap: 1rem;
+    }
+
+    .fee-table .fee-header p,
+    .fee-table .fee-row p {
+        padding: 0.75rem 1rem;
+        font-size: 1.1rem;
+    }
+}

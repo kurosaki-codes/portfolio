@@ -1,0 +1,109 @@
+/* 
+    START: 初期設定
+*/
+.products-section {
+    margin-top: 220px !important;
+}
+
+.products-wrapper .section-title {
+    text-align: center;
+}
+/* END: 初期設定 */
+
+
+/* 
+    START: Swiper
+*/
+.products-wrapper .products-swiper {
+    margin-right: 1.5rem;
+    margin-left: 1.5rem;
+}
+
+.products-wrapper .swiper {
+    position: relative;
+}
+
+.products-wrapper .swiper-slide {
+
+}
+
+.products-wrapper .swiper-prev,
+.products-wrapper .swiper-next {
+    position: absolute;
+    top: 35%;
+    z-index: 1;
+    cursor: pointer;
+    border: 1px solid #000;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.products-wrapper .swiper-prev:hover,
+.products-wrapper .swiper-next:hover {
+    background-color: var(--clr-red);
+    border-color: var(--clr-red);
+}
+
+.products-wrapper .swiper-prev img,
+.products-wrapper .swiper-next img {
+    transition: filter 0.3s ease;
+}
+
+.products-wrapper .swiper-prev:hover img,
+.products-wrapper .swiper-next:hover img {
+    filter: invert(1);
+}
+
+.products-wrapper .swiper-prev { left: 0; }
+.products-wrapper .swiper-next { right: 0; }
+
+.products-wrapper .pagination-wrapper {
+    margin-top: 45px;
+}
+/* END: Swiper */
+
+
+
+
+@media(max-width: 990px) {
+    /* 
+        START: 初期設定
+    */
+    .products-section {
+        margin-top: 110px !important;
+    }
+    /* END: 初期設定 */
+
+
+    /* 
+        START: Swiper
+    */
+    .products-wrapper .pagination-wrapper {
+        margin-top: 40px;
+    }
+
+    .products-wrapper .swiper-prev,
+    .products-wrapper .swiper-next {
+        top: 30%;
+        width: 50px;
+        height: 50px;
+    }
+    /* END: Swiper */
+
+
+    /* 
+        START: 各商品
+    */
+    /* 
+    商品内容 */
+    .products-wrapper .product-contents {
+        margin-top: 8px;
+    }
+    /* END: 各商品 */
+}
+

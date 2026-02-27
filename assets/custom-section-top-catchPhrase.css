@@ -1,0 +1,40 @@
+.catchPhrase-section {
+    
+}
+
+.catchPhrase-wrapper {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    overflow-x: clip;
+}
+
+/* 
+    START: 文言
+*/
+.catchPhrase-wrapper p {
+    margin-top: 24px;
+}
+/* END: 文言 */
+
+
+
+/* 
+    START: オに
+*/
+.catchPhrase-wrapper .oni-container { 
+    display: flex;
+    gap: clamp(20px, 2vw, 25px);
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 55%;
+    margin: 24px auto 0;
+}
+
+.catchPhrase-wrapper .oni-container img {
+    width: clamp(56px, 16vw, 100px);
+    height: auto;
+}
+/* END: オに */

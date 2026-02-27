@@ -1,0 +1,110 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-product.css'       | asset_url | stylesheet_tag }}
+{{ 'custom-page-products.css' | asset_url | stylesheet_tag }}
+
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "PRODUCTS",
+    "settings": [
+        { "type": "checkbox", "id": "column_switch", "label": "スイッチオンで2列（スマホで）", "default": false}
+    ],
+    "presets": [{ "name": "PRODUCTS" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign products = collections.all.products | sort: 'created_at'
+%}
+
+
+{% comment %} CSS {% endcomment %}
+<style>
+@media(max-width: 990px) {
+{% if section.settings.column_switch %}
+    .products-wrapper .products {
+        --product-gap-x: 10px;
+        --product-gap-y: 24px;
+
+        gap: var(--product-gap-y) var(--product-gap-x);
+    }
+
+    .products-wrapper .product {
+        box-shadow: none;
+        width: calc((100% - calc(var(--product-gap-x) * 2)) / 2);
+    }
+
+    .product-container { padding: 0 !important; }
+
+    .products-wrapper .dummy,
+    .products-wrapper .arrow--btn { display: none; }
+{% else %}
+    .products-wrapper .products {
+        --product-gap-x: 0px;
+        --product-gap-y: 40px;
+
+        gap: var(--product-gap-y) var(--product-gap-x);
+    }
+
+    .products-wrapper .product {
+        width: calc((100% - calc(var(--product-gap-x) * 2)) / 1);
+    }
+{% endif %}
+}
+</style>
+
+
+{% comment %} HTML {% endcomment %}
+<section class="products-section page-width scroll-trigger animate--fade-in">
+    <div class="products-wrapper">
+        <h1 class="page-title">
+            PRODUCTS
+        </h1>
+
+        <div class="products">
+            {% for product in products %}
+                <div class="product">
+                    <a href="{{ product.url }}" class="product-link">
+                        {% comment %} 画像 {% endcomment %}
+                        <div class="product-img-wrapper">
+                            <img
+                                src="{{ product.images[0] | image_url: width: 1200 }}"
+                                alt="{{ product.metafields.custom.product_tag }} {{ product.title }}"
+                                width="" height=""
+                                class="product-img"
+                            >
+                        </div>
+
+                        <div class="product-container">
+                            {% comment %} 商品名 {% endcomment %}
+                            <div class="product-name">
+                                <div class="dummy"> </div>
+                                <p class="p--title">{{ product.title }}</p>
+                                {% render 'custom-snp-arrowBtn' %}
+                            </div>
+
+                            {% comment %} 内容物 {% endcomment %}
+                            <p class="product-price">{{ product.price | money }}</p>
+                        </div>
+                    </a>
+
+                    <form method="post" action="{{ routes.cart_add_url }}" class="add-form">
+                        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                        <button type="submit" class="add--btn">
+                            カートに入れる
+                            <img
+                                src="{{ 'myicon-cart--empty-wht.svg' | asset_url }}"
+                                alt="カート"
+                                width="" height=""
+                            >
+                        </button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

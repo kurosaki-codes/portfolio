@@ -1,0 +1,54 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-section-test.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "99.テスト",
+    "settings": [],
+    "presets": [{ "name": "99.テスト" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="test-section page-width scroll-trigger animate--fade-in">
+    <h2>
+        テスト
+    </h2>
+
+    <div class="test-container">
+        <div id="book" class="book">
+            {% for i in (1..3) %}
+                <div class="test-page p-left">
+                    Page 0
+                </div>
+
+                <div class="test-page p-right">
+                    Page 1
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', ()=> {
+        const pageFlip = new St.PageFlip(document.getElementById("book"), {
+            width: 420,
+            height: 420,
+            showCover: false,
+            mobileScrollSupport: true,
+            usePortrait: false,
+        });
+
+        pageFlip.loadFromHTML(document.querySelectorAll(".test-page"));
+    });
+    </script>
+</section>

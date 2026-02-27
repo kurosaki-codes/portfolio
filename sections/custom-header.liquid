@@ -1,0 +1,192 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-header.css' | asset_url | stylesheet_tag }}
+{{ 'custom-drawer.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "ヘッダー",
+    "settings": [
+        { "type": "range", "id": "header_height_pc", "label": "ヘッダー高さ（PC）", "min": 50, "max": 100, "default": 60 },
+        { "type": "range", "id": "header_height_sp", "label": "ヘッダー高さ（SP）", "min": 30, "max": 100, "default": 60 }
+    ]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+    assign header_height_pc = section.settings.header_height_pc
+    assign header_height_sp = section.settings.header_height_sp
+%}
+
+
+{% comment %} CSS {% endcomment %}
+<style>
+    body   { --headerHeight: {{ header_height_pc }}px; }
+    header { height: var(--headerHeight); }
+
+    @media(max-width: 990px) {
+        body { --headerHeight: {{ header_height_sp }}px; }
+    }
+</style>
+
+
+{% comment %} HTML {% endcomment %}
+<header>
+    {% comment %} 
+        ヘッダー
+    {% endcomment %}
+    <div class="custom-header-wrapper">
+        <div class="header-container">
+            {% comment %} ヘッダーロゴ {% endcomment %}
+            <div class="header-left">
+                <a href="{{ routes.root_url }}" class="logo">
+                    <img
+                        src="{{ 'myimg-logo.png' | asset_url }}" alt="オにのオやつ"
+                        width="137" height="102"
+                    >
+                </a>
+            </div>
+
+            {% comment %} ヘッダーメニュー {% endcomment %}
+            {% comment %}
+                PC
+            {% endcomment %}
+            <nav class="header-right nav--pc">
+                <ul>
+                    <li><a href="{{ routes.collections_url }}">PRODUCTS</a></li>
+                    <li><a href="/pages/about">ABOUT</a></li>
+                    <li><a href="/blogs/diary">DIARY</a></li>
+                    <li><a href="/blogs/news">NEWS</a></li>
+                    <li>
+                        {% if customer %}
+                        <a href="{{ routes.account_url }}" class="a--btn">
+                            <span>ACCOUNT</span>
+                            <img
+                                src="{{ 'myicon-login.svg' | asset_url }}" alt="アカウント"
+                                width="20" height="20"
+                            >
+                        </a>
+                        {% else %}
+                        <a href="{{ routes.account_login_url }}" class="a--btn">
+                            <span>LOGIN</span>
+                            <img
+                                src="{{ 'myicon-login.svg' | asset_url }}" alt="ログイン"
+                                width="20" height="20"
+                            >
+                        </a>
+                        {% endif %}
+                    </li>
+                    <li>
+                        <a href="{{ routes.cart_url }}" class="a--btn">
+                            <span>CART</span>
+                            {% if cart.item_count >= 1 %}
+                            <span class="cart-bubble">
+                                <p class="cart-count">{{ cart.item_count }}</p>
+                                <img
+                                    src="{{ 'myicon-cart--in.svg' | asset_url }}" alt="カート"
+                                    width="24" height="20"
+                                >
+                            </span>
+                            {% else %}
+                            <img
+                                src="{{ 'myicon-cart--empty.svg' | asset_url }}" alt="カート"
+                                width="24" height="20"
+                            >
+                            {% endif %}
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            {% comment %} 
+                SP
+            {% endcomment %}
+            <nav class="header-right nav--sp">
+                <ul>
+                    <li>
+                        <a href="{{ routes.cart_url }}" class="a--btn cart--btn">
+                            {% if cart.item_count >= 1 %}
+                            <span class="cart-bubble">
+                                <p class="cart-count">{{ cart.item_count }}</p>
+                                <img
+                                    src="{{ 'myicon-cart--in-wht.svg' | asset_url }}" alt="カート"
+                                    width="28" height=""
+                                >
+                            </span>
+                            {% else %}
+                            <img
+                                src="{{ 'myicon-cart--empty-wht.svg' | asset_url }}" alt="カート"
+                                width="28" height=""
+                            >
+                            {% endif %}
+                        </a>
+                    </li>
+                    <li>
+                        <button class="a--btn hamburger--btn">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    {% comment %} 
+        ドロワー 
+    {% endcomment %}
+    <div class="custom-drawer">
+        {% comment %} メニュー {% endcomment %}
+        <nav>
+            <ul>
+                <li><a href="{{ routes.collections_url }}">PRODUCTS</a></li>
+                <li><a href="/pages/about">ABOUT</a></li>
+                <li><a href="/blogs/diary">DIARY</a></li>
+                <li><a href="/blogs/news">NEWS</a></li>
+                {% if customer %}
+                <li><a href="{{ routes.account_url }}">MY PAGE</a></li>
+                {%else %}
+                <li><a href="{{ routes.account_login_url }}">LOGIN/REGISTER</a></li>
+                {%endif %}
+            </ul>
+        </nav>
+
+        {% comment %} SNSアイコン {% endcomment %}
+        <ul class="sns-icons">
+            <li>
+                <a href="#">
+                    <img
+                        src="{{ 'myicon-instagram.svg' | asset_url }}" alt=""
+                        width="45" height="45"
+                    >
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <img
+                        src="{{ 'myicon-tiktok.svg' | asset_url }}" alt=""
+                        width="45" height="45"
+                    >
+                </a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+
+{% comment %}
+    ダミーヘッダー
+
+    ・ヘッダーをStikcy固定にできないため、ダミーをヘッダー下に配置し、
+    　各ページごとにmargin/padding-topでヘッダーの高さ分を補わなくて済むようにするため。
+    
+    ・CSS共に削除、変更は加えないこと
+{% endcomment %}
+<div class="header--dummy"> </div>
+
+
+<script src="{{ 'custom-header.js' | asset_url }}" defer="defer"></script>

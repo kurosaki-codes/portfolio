@@ -1,0 +1,118 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-policies.css' | asset_url | stylesheet_tag }}
+{{ 'custom-page-shipping.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "配送料",
+    "settings": [],
+    "presets": [{ "name": "配送料" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="policy-section page-width scroll-trigger animate--fade-in">
+    <div class="policy-wrapper">
+        <h1 class="page-title">
+            配送料について
+        </h1>
+
+        <div class="policy-content">
+            <div class="fee-table">
+                <p>
+                    ※配送料は地域によって異なります。<br>
+                    ※注文ごとに配送料がかかります。
+                </p>
+
+                <div class="fee-header">
+                    <p>地域</p>
+                    <p>都道府県</p>
+                    <p>送料（税込）</p>
+                </div>
+
+                <div class="fee-body">
+                    <div class="fee-row">
+                        <p>北海道</p>
+                        <p>北海道</p>
+                        <p>¥1,727</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>北東北</p>
+                        <p>青森、秋田、岩手</p>
+                        <p>¥1,199</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>南東北</p>
+                        <p>宮城、山形、福島</p>
+                        <p>¥990</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>関東</p>
+                        <p>茨城、栃木、群馬、埼玉、千葉、東京、神奈川、山梨</p>
+                        <p>¥990</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>信越</p>
+                        <p>新潟、長野</p>
+                        <p>¥990</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>北陸</p>
+                        <p>富山、石川、福井</p>
+                        <p>¥990</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>中部</p>
+                        <p>静岡、愛知、岐阜、三重</p>
+                        <p>¥990</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>関西</p>
+                        <p>大阪、兵庫、京都、滋賀、奈良、和歌山</p>
+                        <p>¥1,111</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>中国</p>
+                        <p>鳥取、島根、岡山、広島、山口</p>
+                        <p>¥1,331</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>四国</p>
+                        <p>徳島、香川、愛媛、高知</p>
+                        <p>¥1,331</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>九州</p>
+                        <p>福岡、佐賀、長崎、熊本、大分、宮崎、鹿児島</p>
+                        <p>¥1,595</p>
+                    </div>
+
+                    <div class="fee-row">
+                        <p>沖縄</p>
+                        <p>沖縄</p>
+                        <p>¥1,727</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

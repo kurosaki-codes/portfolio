@@ -1,0 +1,41 @@
+{% comment %} CSS {% endcomment %}
+{{ 'custom-page-diaryDetail.css' | asset_url | stylesheet_tag }}
+
+
+{% comment %} SCHEMA {% endcomment %}
+{% schema %}
+{
+    "name": "DIARY DETAIL",
+    "settings": [],
+    "presets": [{ "name": "DIARY DETAIL" }]
+}
+{% endschema %}
+
+
+{% comment %} Liquid変数 {% endcomment %}
+{% liquid
+
+%}
+
+
+{% comment %} HTML {% endcomment %}
+<section class="diary-detail-section page-width scroll-trigger animate--fade-in">
+    <div class="diary-detail-wrapper">
+        <h1 class="page-title">
+            DIARY
+        </h1>
+
+        <div class="diary-container">
+            <h2 class="p--title">
+                <span>{{ article.title }}</span>
+                <span class="p--date">{{ article.published_at | date: "%Y-%m-%d" }}</span>
+            </h2>
+
+            <div class="content-wrapper">
+                {{ article.content }}
+            </div>
+
+            {% render 'custom-snp-viewMore', link: '/blogs/diary', text: '一覧へ戻る' %}
+        </div>
+    </div>
+</section>

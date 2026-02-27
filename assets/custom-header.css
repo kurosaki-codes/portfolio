@@ -1,0 +1,205 @@
+/* 
+    START: 初期化
+*/
+header {
+    background-color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.custom-header-wrapper {
+    height: 100%;
+    padding: 0 30px;
+}
+
+.custom-header-wrapper a {
+    transition: opacity 0.3s ease;
+}
+
+.custom-header-wrapper a:hover {
+    opacity: 0.6;
+}
+/* END: 初期化 */
+
+
+/* 
+    START: ヘッダー
+*/
+.custom-header-wrapper .header-container,
+.custom-header-wrapper .header-right ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+/* 
+ロゴ */
+.custom-header-wrapper .header-left .logo {
+    background-color: #FFDE87;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    padding: 25px 11px;
+}
+
+/* 
+ヘッダーメニュー */
+.custom-header-wrapper .header-right.nav--sp {
+    display: none;
+}
+
+.custom-header-wrapper .header-right ul {
+    gap: 30px;
+}
+
+.custom-header-wrapper .header-right .a--btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 20px;
+    border: 1px solid #000;
+    border-radius: 50px;
+}
+
+.custom-header-wrapper .header-right a {
+    letter-spacing: 0.08em;
+    font-weight: 700;
+}
+
+.custom-header-wrapper .cart-bubble { position: relative; }
+.custom-header-wrapper .cart-count {
+    position: absolute;
+    top: 30%;
+    left: 63%;
+    transform: translate(-50%, -50%);
+    font-size: 11px;
+}
+/* END: ヘッダー */
+
+
+/* 
+    START: ダミーヘッダー
+*/
+.header--dummy {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--headerHeight);
+    margin-bottom: var(--pge-gap);
+    background: transparent;
+    z-index: 1;
+    pointer-events: none;
+}
+/* END: ダミーヘッダーEND */
+
+
+@media(max-width: 990px) {
+    /* 
+        START: 初期化
+    */
+    header {
+        background-color: transparent;
+    }
+
+    .custom-header-wrapper {
+        padding: 0 15px;
+    }
+
+    .custom-header-wrapper a:hover {
+        opacity: 0.8;
+    }
+    /* END: 初期化 */
+
+    /* 
+        START: ヘッダー
+    */
+    /* 
+    ロゴ */
+    .custom-header-wrapper .header-left .logo {
+        padding: 15px 11px;
+    }
+
+    .custom-header-wrapper .header-left .logo img {
+        width: 80px;
+        height: auto;
+    }
+
+    /* 
+    ヘッダーメニュー */
+    .custom-header-wrapper .header-right.nav--pc { display: none; }
+    .custom-header-wrapper .header-right.nav--sp { display: block; z-index: 10; }
+
+    .custom-header-wrapper .header-right ul {
+        gap: 10px;
+    }
+
+    .custom-header-wrapper .header-right .a--btn {
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        background-color: #fff;
+        box-shadow: var(--box-shdw);
+    }
+
+    /* 
+    カートボタン */
+    .custom-header-wrapper .header-right .cart--btn {
+        background-color: var(--clr-red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .custom-header-wrapper .header-right .cart--btn .cart-count {
+        font-size: 13px;
+        color: #fff;
+        left: 62%;
+    }
+
+    /* 
+    ハンバーガーボタン */
+    .custom-header-wrapper .header-right .hamburger--btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        position: relative;
+        padding: 0;
+        cursor: pointer;
+    }
+
+    .custom-header-wrapper .header-right .hamburger--btn span {
+        display: block;
+        width: 40%;
+        height: 3px;
+        transform: scaleY(0.5);
+        transform-origin: center;
+        background-color: #000;
+        transition: all 0.3s ease;
+    }
+
+    .custom-header-wrapper .header-right .hamburger--btn.is-active span:nth-child(1) { transform: translateY(7px) rotate(-45deg); }
+    .custom-header-wrapper .header-right .hamburger--btn.is-active span:nth-child(2) { opacity: 0; }
+    .custom-header-wrapper .header-right .hamburger--btn.is-active span:nth-child(3) { transform: translateY(-7px) rotate(45deg); }
+    /* END: ヘッダー */
+
+
+    /* 
+        START: ダミーヘッダー
+    */
+    .header--dummy {
+        height: 0;
+    }
+    /* END: ダミーヘッダーEND */
+}
+
+
+
